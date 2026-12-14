@@ -400,6 +400,18 @@
                   <span>Test Ring</span>
                 </button>
               </div>
+
+              <!-- Installed App Notification Permission Button -->
+              <button id="enable-notif-btn" type="button" onclick="requestInstalledAppNotifications(true)"
+                class="w-full flex items-center justify-between gap-2 py-2.5 px-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-bold text-slate-200 transition active:scale-[0.99]">
+                <span class="flex items-center gap-2 min-w-0">
+                  <i id="notif-status-icon" class="fa-solid fa-bell text-amber-400 shrink-0"></i>
+                  <span id="enable-notif-label" class="truncate">Enable App Notifications</span>
+                </span>
+                <span id="notif-permission-badge" class="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 shrink-0">
+                  Check
+                </span>
+              </button>
             </div>
 
             <!-- Matched Contact Preview Card -->
@@ -1060,7 +1072,8 @@
       unsubHistory: null,
       unsubCalls: null,
       unsubActiveCallDoc: null,
-      unsubIceCandidates: null
+      unsubIceCandidates: null,
+      autoNotifPrompted: false
     };
 
     let toastTimeout = null;
@@ -1088,6 +1101,102 @@
       }, 3200);
     };
 
+    // -----------------------------------------------------------------------
+    // INSTALLED APP NOTIFICATION PERMISSIONS
+    // -----------------------------------------------------------------------
+    function isInstalledStandaloneApp() {
+      return (
+        (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+        window.navigator.standalone === true
+      );
+    }
+
+    function updateNotificationPermissionUI() {
+      const badge = document.getElementById('notif-permission-badge');
+      const label = document.getElementById('enable-notif-label');
+      const icon = document.getElementById('notif-status-icon');
+      if (!badge || !label || !icon) return;
+
+      const installed = isInstalledStandaloneApp();
+
+      if (!('Notification' in window)) {
+        badge.textContent = 'Unsupported';
+        badge.className = 'text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 shrink-0';
+        label.textContent = 'Notifications Unsupported';
+        icon.className = 'fa-solid fa-bell-slash text-slate-500 shrink-0';
+        return;
+      }
+
+      const perm = Notification.permission;
+      if (perm === 'granted') {
+        badge.textContent = installed ? 'App Enabled' : 'Enabled';
+        badge.className = 'text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 shrink-0';
+        label.textContent = 'Notifications Enabled';
+        icon.className = 'fa-solid fa-bell text-emerald-400 shrink-0';
+      } else if (perm === 'denied') {
+        badge.textContent = 'Blocked';
+        badge.className = 'text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30 shrink-0';
+        label.textContent = 'Notifications Blocked in Settings';
+        icon.className = 'fa-solid fa-bell-slash text-rose-400 shrink-0';
+      } else {
+        badge.textContent = installed ? 'Installed App' : 'Allow';
+        badge.className = 'text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 shrink-0';
+        label.textContent = installed ? 'Enable Installed App Notifications' : 'Enable App Notifications';
+        icon.className = 'fa-solid fa-bell text-amber-400 shrink-0';
+      }
+    }
+
+    function sendLocalAppNotification(title, body) {
+      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+      try {
+        new Notification(title, { body, icon: undefined });
+      } catch (e) {}
+    }
+
+    window.requestInstalledAppNotifications = async function(showFeedback = true) {
+      updateNotificationPermissionUI();
+
+      if (!('Notification' in window)) {
+        if (showFeedback) showToast('Notifications are not supported in this browser', 'error');
+        return 'unsupported';
+      }
+
+      if (Notification.permission === 'granted') {
+        updateNotificationPermissionUI();
+        if (showFeedback) {
+          sendLocalAppNotification('CallAndroid', 'Notifications are active for this installed app.');
+          showToast('Notifications are already enabled', 'success');
+        }
+        return 'granted';
+      }
+
+      if (Notification.permission === 'denied') {
+        updateNotificationPermissionUI();
+        if (showFeedback) {
+          showToast('Notifications are blocked. Enable them in browser or device settings.', 'error');
+        }
+        return 'denied';
+      }
+
+      try {
+        const result = await Notification.requestPermission();
+        updateNotificationPermissionUI();
+        if (result === 'granted') {
+          sendLocalAppNotification('CallAndroid', 'App notifications enabled! You will be alerted for calls.');
+          if (showFeedback) showToast('Notification permission granted', 'success');
+        } else if (result === 'denied') {
+          if (showFeedback) showToast('Notification permission denied', 'info');
+        }
+        return result;
+      } catch (err) {
+        updateNotificationPermissionUI();
+        if (showFeedback) showToast('Could not request notification permission', 'error');
+        return 'default';
+      }
+    };
+
+    updateNotificationPermissionUI();
+
     function showAuthScreen() {
       state.currentUser = null;
       const authView = document.getElementById('auth-view');
@@ -1103,6 +1212,14 @@
       if (authView) authView.classList.add('hidden');
       if (dashView) dashView.classList.remove('hidden');
       if (window.lucide) lucide.createIcons();
+      updateNotificationPermissionUI();
+
+      if (isInstalledStandaloneApp() && 'Notification' in window && Notification.permission === 'default' && !state.autoNotifPrompted) {
+        state.autoNotifPrompted = true;
+        setTimeout(() => {
+          requestInstalledAppNotifications(false);
+        }, 400);
+      }
     }
 
     // Ensure initial load always renders the Sign In page
@@ -2124,6 +2241,7 @@
         overlay.classList.add('flex');
       }
 
+      sendLocalAppNotification('Incoming Wi-Fi Call', `${name} (${num}) is calling you.`);
       startActiveRingtone(true);
     }
 
