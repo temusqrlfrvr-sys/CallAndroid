@@ -269,17 +269,6 @@
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </button>
           </form>
-
-          <!-- Subtle Admin Helper Pill -->
-          <div class="mt-5 p-3 rounded-2xl bg-slate-900/70 border border-slate-800/80 flex items-center justify-between gap-2 text-[11px] text-slate-400">
-            <span class="flex items-center gap-2">
-              <i class="fa-solid fa-shield-halved text-lime-400"></i>
-              <span>Admin login: <strong class="text-slate-200 font-mono">admin</strong> / <strong class="text-slate-200 font-mono">admin123</strong></span>
-            </span>
-            <button type="button" onclick="fillAdminDemo()" class="text-emerald-400 hover:text-lime-300 font-bold shrink-0 transition">
-              Fill
-            </button>
-          </div>
         </div>
 
         <!-- Footer -->
@@ -1766,15 +1755,6 @@
     // -----------------------------------------------------------------------
     // USERNAME AUTH, 2-ACCOUNT LIMIT PER PERSON & ADMIN LOGIN
     // -----------------------------------------------------------------------
-    window.fillAdminDemo = function() {
-      switchAuthMode('signin');
-      const u = document.getElementById('auth-username');
-      const p = document.getElementById('auth-password');
-      if (u) u.value = ADMIN_USERNAME;
-      if (p) p.value = ADMIN_DEFAULT_PASS;
-      showToast('Filled Admin credentials', 'info');
-    };
-
     window.switchAuthMode = function(mode) {
       state.authMode = mode;
       showAuthNotice('');
