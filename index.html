@@ -46,32 +46,48 @@
       background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(148, 163, 184, 0.35);
+      background: rgba(52, 211, 153, 0.25);
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: rgba(148, 163, 184, 0.6);
+      background: rgba(52, 211, 153, 0.5);
+    }
+
+    /* Glassmorphic cards matching Sign In aesthetic */
+    .glass-card {
+      background: rgba(15, 22, 34, 0.84);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(52, 211, 153, 0.16);
+      box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    .glass-card-subtle {
+      background: rgba(15, 22, 34, 0.68);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
     }
 
     /* Tactile Android keypad key styling */
     .dial-key {
-      background: linear-gradient(180deg, #1a2436 0%, #111827 100%);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      box-shadow: 0 3px 0 rgba(2, 6, 23, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      transition: transform 0.08s ease, background-color 0.15s ease, border-color 0.15s ease;
+      background: linear-gradient(180deg, rgba(26, 36, 54, 0.92) 0%, rgba(15, 23, 38, 0.96) 100%);
+      border: 1px solid rgba(52, 211, 153, 0.18);
+      box-shadow: 0 3px 0 rgba(2, 6, 23, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: transform 0.08s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
       user-select: none;
     }
 
     .dial-key:hover {
-      border-color: rgba(52, 211, 153, 0.5);
-      background: linear-gradient(180deg, #1f2d43 0%, #151f30 100%);
+      border-color: rgba(163, 230, 53, 0.55);
+      background: linear-gradient(180deg, rgba(31, 45, 67, 0.96) 0%, rgba(20, 31, 48, 0.98) 100%);
+      box-shadow: 0 3px 0 rgba(2, 6, 23, 0.8), 0 0 16px -4px rgba(52, 211, 153, 0.25);
     }
 
     .dial-key:active,
     .dial-key.key-pressed {
       transform: translateY(2px) scale(0.97);
       box-shadow: 0 1px 0 rgba(2, 6, 23, 0.75);
-      border-color: #34d399;
+      border-color: #a3e635;
     }
 
     @keyframes pulseRing {
@@ -115,7 +131,7 @@
 
     <!-- Toast Notification Banner -->
     <div id="toast-banner"
-      class="fixed top-4 right-4 z-[100] hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-slate-900/95 border border-slate-700/90 text-xs sm:text-sm font-semibold text-white shadow-2xl backdrop-blur-md max-w-[92vw] msg-enter">
+      class="fixed top-4 right-4 z-[120] hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-slate-900/95 border border-emerald-500/30 text-xs sm:text-sm font-semibold text-white shadow-2xl backdrop-blur-md max-w-[92vw] msg-enter">
       <i id="toast-icon" class="fa-solid fa-circle-info text-emerald-400"></i>
       <span id="toast-message">Notification</span>
     </div>
@@ -148,7 +164,7 @@
             Crystal Wi-Fi calling for <span class="text-lime-300">every screen.</span>
           </h1>
           <p class="text-base xl:text-lg text-emerald-100/85 leading-relaxed">
-            Sign in with your email to claim a unique 4-digit Wi-Fi phone number, dial with DTMF tones, manage contacts & call logs, and craft custom ringtones.
+            Sign in with your username to claim a unique 4-digit Wi-Fi phone number, dial with DTMF tones, manage contacts & call logs, and craft custom ringtones.
           </p>
 
           <div class="grid grid-cols-2 gap-4 pt-2">
@@ -157,14 +173,14 @@
                 <i data-lucide="hash" class="w-5 h-5"></i>
               </div>
               <h3 class="text-sm font-bold text-white">4-Digit Wi-Fi Line</h3>
-              <p class="text-xs text-emerald-100/75 mt-1">Instant 4-digit number assignment plus 0000 Echo Test Bot and Test Ring.</p>
+              <p class="text-xs text-emerald-100/75 mt-1">Instant 4-digit number assignment plus 0000 Echo Test Bot and mutual hang-up.</p>
             </div>
             <div class="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xs">
               <div class="w-9 h-9 rounded-xl bg-lime-400/15 text-lime-300 flex items-center justify-center mb-3">
-                <i data-lucide="music" class="w-5 h-5"></i>
+                <i data-lucide="shield-check" class="w-5 h-5"></i>
               </div>
-              <h3 class="text-sm font-bold text-white">Ringtone Studio</h3>
-              <p class="text-xs text-emerald-100/75 mt-1">Upload MP3/WAV files or compose an 8-step synth ringtone with live preview.</p>
+              <h3 class="text-sm font-bold text-white">Admin & Security</h3>
+              <p class="text-xs text-emerald-100/75 mt-1">Protected Admin Panel, 2-account limit per person with approval queue, and ban controls.</p>
             </div>
           </div>
         </div>
@@ -193,7 +209,7 @@
         <div class="w-full max-w-md mx-auto my-auto py-6">
           <div class="mb-6">
             <h2 id="auth-heading" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Welcome back</h2>
-            <p id="auth-subheading" class="text-sm text-slate-400 mt-1.5">Sign in with your email to open your Wi-Fi dialer and contacts.</p>
+            <p id="auth-subheading" class="text-sm text-slate-400 mt-1.5">Sign in with your username and password to open CallAndroid.</p>
           </div>
 
           <!-- 2 Tabs: Sign In & Create Account -->
@@ -208,26 +224,30 @@
             </button>
           </div>
 
+          <!-- Pending Approval / Status Notice Banner -->
+          <div id="auth-notice-box" class="hidden mb-4 p-3.5 rounded-2xl border text-xs leading-relaxed"></div>
+
           <!-- Auth Form -->
           <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-4">
             <div id="signup-name-field" class="hidden">
               <label for="auth-name" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5 ml-1">
-                Display Name
+                Full Name
               </label>
               <div class="relative">
-                <i data-lucide="user" class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <i data-lucide="id-card" class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
                 <input id="auth-name" type="text" placeholder="Alex Rivera"
                   class="w-full pl-10 pr-4 py-3 bg-slate-900 border border-slate-800 rounded-2xl text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all" />
               </div>
+              <p class="text-[11px] text-slate-500 mt-1 ml-1">Limit: 2 accounts per person. Additional accounts require Admin approval.</p>
             </div>
 
             <div>
-              <label for="auth-email" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5 ml-1">
-                Email Address
+              <label for="auth-username" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5 ml-1">
+                Username
               </label>
               <div class="relative">
-                <i data-lucide="mail" class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                <input id="auth-email" type="email" required placeholder="you@example.com"
+                <i data-lucide="at-sign" class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input id="auth-username" type="text" required autocomplete="username" placeholder="alexrivera"
                   class="w-full pl-10 pr-4 py-3 bg-slate-900 border border-slate-800 rounded-2xl text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all" />
               </div>
             </div>
@@ -238,17 +258,28 @@
               </label>
               <div class="relative">
                 <i data-lucide="lock" class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                <input id="auth-password" type="password" required minlength="6" placeholder="••••••••"
+                <input id="auth-password" type="password" required minlength="6" autocomplete="current-password" placeholder="••••••••"
                   class="w-full pl-10 pr-4 py-3 bg-slate-900 border border-slate-800 rounded-2xl text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all" />
               </div>
             </div>
 
             <button id="auth-submit-btn" type="submit"
               class="w-full py-3.5 px-4 bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-slate-950 font-extrabold rounded-2xl shadow-lg shadow-emerald-500/20 transition-all flex items-center justify-center gap-2 mt-2">
-              <span>Sign In with Email</span>
+              <span>Sign In</span>
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </button>
           </form>
+
+          <!-- Subtle Admin Helper Pill -->
+          <div class="mt-5 p-3 rounded-2xl bg-slate-900/70 border border-slate-800/80 flex items-center justify-between gap-2 text-[11px] text-slate-400">
+            <span class="flex items-center gap-2">
+              <i class="fa-solid fa-shield-halved text-lime-400"></i>
+              <span>Admin login: <strong class="text-slate-200 font-mono">admin</strong> / <strong class="text-slate-200 font-mono">admin123</strong></span>
+            </span>
+            <button type="button" onclick="fillAdminDemo()" class="text-emerald-400 hover:text-lime-300 font-bold shrink-0 transition">
+              Fill
+            </button>
+          </div>
         </div>
 
         <!-- Footer -->
@@ -263,21 +294,25 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- PAGE 2: FULL-VIEWPORT DASHBOARD (RAIL + WORKSPACES)                 -->
+    <!-- PAGE 2: FULL-VIEWPORT DASHBOARD (COHESIVE EMERALD/TEAL UI)          -->
     <!-- =================================================================== -->
-    <section id="dashboard-view" class="hidden w-full h-full flex flex-col md:flex-row overflow-hidden">
+    <section id="dashboard-view" class="hidden w-full h-full flex flex-col md:flex-row overflow-hidden relative bg-gradient-to-br from-emerald-950/60 via-[#0b0f17] to-teal-950/40">
 
-      <!-- DESKTOP / TABLET LEFT NAVIGATION RAIL (Keypad, Contacts/History, Settings) -->
-      <aside class="hidden md:flex md:w-24 lg:w-64 bg-[#0f1622]/95 backdrop-blur-md border-r border-slate-800/90 flex-col justify-between py-5 px-3 lg:px-4 shrink-0 z-20">
+      <!-- Decorative Ambient Background Glows matching Sign In Page -->
+      <div class="absolute -top-32 left-1/4 w-[28rem] h-[28rem] rounded-full bg-emerald-500/12 blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-32 right-1/4 w-[32rem] h-[32rem] rounded-full bg-lime-400/10 blur-3xl pointer-events-none"></div>
+
+      <!-- DESKTOP / TABLET LEFT NAVIGATION RAIL -->
+      <aside class="hidden md:flex md:w-24 lg:w-64 bg-[#0f1622]/90 backdrop-blur-xl border-r border-emerald-500/15 flex-col justify-between py-5 px-3 lg:px-4 shrink-0 z-20 relative">
         <div>
           <!-- Brand Header -->
           <div class="flex items-center justify-center lg:justify-start gap-3 px-2 mb-8">
-            <div class="w-10 h-10 rounded-2xl bg-emerald-500 text-slate-950 flex items-center justify-center shadow-md shadow-emerald-500/20 shrink-0">
+            <div class="w-10 h-10 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 text-lime-300 flex items-center justify-center shadow-lg shadow-emerald-950/60 shrink-0">
               <i data-lucide="phone-call" class="w-5 h-5"></i>
             </div>
             <div class="hidden lg:block min-w-0">
-              <h1 class="text-base font-extrabold text-white tracking-tight leading-none">CallAndroid</h1>
-              <p class="text-[11px] font-medium text-emerald-400 mt-1">Wi-Fi Calling</p>
+              <h1 class="text-base font-extrabold text-white tracking-tight leading-none font-display">CallAndroid</h1>
+              <p class="text-[11px] font-semibold text-lime-300/90 mt-1">Global Wi-Fi</p>
             </div>
           </div>
 
@@ -285,7 +320,7 @@
           <nav class="space-y-2" aria-label="Dashboard Navigation">
             <button id="rail-tab-keypad" type="button" onclick="switchDashboardTab('keypad')"
               class="w-full flex flex-col lg:flex-row items-center justify-center lg:justify-start gap-1 lg:gap-3.5 px-3 py-3 rounded-2xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold transition-all">
-              <i data-lucide="grid" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+              <i data-lucide="grid" class="w-5 h-5 text-lime-300 shrink-0"></i>
               <span class="text-[11px] lg:text-sm">Keypad</span>
             </button>
 
@@ -293,6 +328,13 @@
               class="w-full flex flex-col lg:flex-row items-center justify-center lg:justify-start gap-1 lg:gap-3.5 px-3 py-3 rounded-2xl text-slate-400 hover:bg-slate-800/70 hover:text-white font-semibold transition-all">
               <i data-lucide="book-user" class="w-5 h-5 shrink-0"></i>
               <span class="text-[11px] lg:text-sm truncate">Contacts / History</span>
+            </button>
+
+            <button id="rail-tab-admin" type="button" onclick="switchDashboardTab('admin')"
+              class="hidden w-full flex-col lg:flex-row items-center justify-center lg:justify-start gap-1 lg:gap-3.5 px-3 py-3 rounded-2xl text-slate-400 hover:bg-slate-800/70 hover:text-white font-semibold transition-all relative">
+              <i data-lucide="shield-check" class="w-5 h-5 shrink-0"></i>
+              <span class="text-[11px] lg:text-sm truncate">Admin Panel</span>
+              <span id="rail-pending-badge" class="hidden ml-auto text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-400 text-slate-950">0</span>
             </button>
 
             <button id="rail-tab-settings" type="button" onclick="switchDashboardTab('settings')"
@@ -304,21 +346,21 @@
         </div>
 
         <!-- Bottom User Number, DB Status & Sign Out -->
-        <div class="pt-4 border-t border-slate-800/90 space-y-2">
+        <div class="pt-4 border-t border-emerald-500/15 space-y-2">
           <button id="header-number-badge" type="button" onclick="copyMyNumber()"
             title="Tap to copy your 4-digit Wi-Fi number"
-            class="w-full flex items-center justify-center lg:justify-between gap-2 p-2.5 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-800 transition">
+            class="w-full flex items-center justify-center lg:justify-between gap-2 p-2.5 rounded-2xl bg-slate-950/70 hover:bg-slate-900 border border-emerald-500/20 transition">
             <div class="hidden lg:block text-left min-w-0">
               <span class="block text-[9px] uppercase tracking-wider text-slate-400 font-semibold">My Wi-Fi ID</span>
-              <span id="header-my-number" class="font-mono font-bold text-sm text-emerald-400 tracking-widest">----</span>
+              <span id="header-my-number" class="font-mono font-bold text-sm text-lime-300 tracking-widest">----</span>
             </div>
-            <span class="lg:hidden font-mono font-bold text-xs text-emerald-400">ID</span>
-            <i class="fa-regular fa-copy text-xs text-slate-400"></i>
+            <span class="lg:hidden font-mono font-bold text-xs text-lime-300">ID</span>
+            <i class="fa-regular fa-copy text-xs text-emerald-400"></i>
           </button>
 
           <button id="header-db-status-btn" type="button" onclick="runFirestoreFallbackCheck(true)"
             title="Firestore DB status — tap to run fallback check"
-            class="w-full flex items-center justify-center lg:justify-start gap-2 px-3 py-2 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-800/80 text-xs font-semibold text-slate-300 transition">
+            class="w-full flex items-center justify-center lg:justify-start gap-2 px-3 py-2 rounded-xl bg-slate-950/60 hover:bg-slate-900 border border-slate-800/80 text-xs font-semibold text-slate-300 transition">
             <span id="header-db-dot" class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
             <span id="header-db-label" class="hidden lg:inline truncate">Checking DB</span>
           </button>
@@ -331,418 +373,528 @@
         </div>
       </aside>
 
-      <!-- MOBILE TOP APP BAR (Hidden on md+) -->
-      <header id="mobile-header" class="md:hidden px-4 py-3 bg-[#0f1622]/95 backdrop-blur-md border-b border-slate-800/90 flex items-center justify-between gap-2 shrink-0 z-10">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-8 h-8 rounded-xl bg-emerald-500 text-slate-950 flex items-center justify-center shrink-0">
-            <i data-lucide="phone-call" class="w-4 h-4"></i>
-          </div>
-          <div class="min-w-0">
-            <h1 class="text-sm font-extrabold text-white leading-none truncate">CallAndroid</h1>
-            <p id="mobile-header-subtitle" class="text-[11px] font-medium text-emerald-400 mt-0.5 truncate">Keypad</p>
-          </div>
-        </div>
+      <!-- RIGHT MAIN COLUMN (Top Header Strip + Workspace) -->
+      <div class="flex-1 flex flex-col h-full overflow-hidden relative z-10">
 
-        <div class="flex items-center gap-2 shrink-0">
-          <button id="mobile-number-badge" type="button" onclick="copyMyNumber()"
-            class="flex items-center gap-1.5 bg-slate-900 border border-slate-800 px-2.5 py-1 rounded-xl">
-            <span class="text-[9px] uppercase text-slate-400 font-bold">ID</span>
-            <span id="mobile-my-number" class="font-mono font-bold text-xs text-emerald-400 tracking-wider">----</span>
-          </button>
-          <button type="button" onclick="signOutUser()" title="Sign Out"
-            class="p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-rose-300">
-            <i data-lucide="log-out" class="w-4 h-4"></i>
-          </button>
-        </div>
-      </header>
-
-      <!-- MAIN SCROLLABLE WORKSPACE AREA -->
-      <div class="flex-1 h-full overflow-y-auto p-4 sm:p-6 lg:p-8 pb-24 md:pb-8">
-
-        <!-- =============================================================== -->
-        <!-- TAB 1: KEYPAD WORKSPACE                                         -->
-        <!-- =============================================================== -->
-        <section id="tab-panel-keypad" class="h-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-
-          <!-- Left Column: Assigned 4-Digit Wi-Fi Line & Quick Actions -->
-          <div class="lg:col-span-5 flex flex-col gap-4">
-            <div class="bg-[#131b29] border border-slate-800/90 rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
-              <div class="flex items-center justify-between gap-2">
-                <div>
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Your Wi-Fi Phone Number</p>
-                  <p class="text-xs text-slate-400 mt-0.5">Share this 4-digit code to receive Wi-Fi calls</p>
-                </div>
-                <button type="button" onclick="copyMyNumber()"
-                  class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700 transition active:scale-95">
-                  <i class="fa-regular fa-copy mr-1.5 text-emerald-400"></i>Copy
-                </button>
-              </div>
-
-              <div class="flex items-center justify-between bg-slate-950/80 border border-slate-800 rounded-2xl px-5 py-4">
-                <span id="keypad-my-number" class="font-mono text-3xl sm:text-4xl font-extrabold tracking-[0.28em] text-emerald-400">
-                  ----
-                </span>
-                <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-1 rounded-full">
-                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                  Online
-                </span>
-              </div>
-
-              <div class="grid grid-cols-2 gap-2.5 pt-1">
-                <button type="button" onclick="placeOutgoingCall('0000', 'Echo & Voice Test Bot')"
-                  class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-bold transition active:scale-95">
-                  <i class="fa-solid fa-wave-square"></i>
-                  <span>Dial 0000 Test Bot</span>
-                </button>
-                <button type="button" onclick="simulateIncomingTestCall()"
-                  class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-300 text-xs font-bold transition active:scale-95">
-                  <i class="fa-solid fa-bell"></i>
-                  <span>Test Ring</span>
-                </button>
-              </div>
-
-              <!-- Installed App Notification Permission Button -->
-              <button id="enable-notif-btn" type="button" onclick="requestInstalledAppNotifications(true)"
-                class="w-full flex items-center justify-between gap-2 py-2.5 px-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-bold text-slate-200 transition active:scale-[0.99]">
-                <span class="flex items-center gap-2 min-w-0">
-                  <i id="notif-status-icon" class="fa-solid fa-bell text-amber-400 shrink-0"></i>
-                  <span id="enable-notif-label" class="truncate">Enable App Notifications</span>
-                </span>
-                <span id="notif-permission-badge" class="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 shrink-0">
-                  Check
-                </span>
-              </button>
+        <!-- UNIFIED TOP HEADER STRIP (Matches Sign In Aesthetic) -->
+        <header class="px-4 sm:px-6 lg:px-8 py-3.5 bg-[#0f1622]/80 backdrop-blur-xl border-b border-emerald-500/15 flex items-center justify-between gap-3 shrink-0 z-10">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="md:hidden w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/30 text-lime-300 flex items-center justify-center shrink-0">
+              <i data-lucide="phone-call" class="w-4 h-4"></i>
             </div>
-
-            <!-- Matched Contact Preview Card -->
-            <div id="dialed-contact-card" class="hidden bg-[#131b29] border border-emerald-500/30 rounded-2xl p-4 items-center justify-between gap-3">
-              <div class="flex items-center gap-3 min-w-0">
-                <div class="w-10 h-10 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center font-bold shrink-0">
-                  <i class="fa-solid fa-user"></i>
-                </div>
-                <div class="min-w-0">
-                  <p id="dialed-match-name" class="font-bold text-sm text-white truncate">Saved Contact</p>
-                  <p id="dialed-match-sub" class="text-xs text-emerald-400 font-mono">4-digit match</p>
-                </div>
-              </div>
-              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300">Contact</span>
-            </div>
-
-            <!-- Signed-in Account Strip -->
-            <div class="bg-[#131b29]/80 border border-slate-800/80 rounded-2xl px-4 py-3 flex items-center justify-between text-xs text-slate-400">
-              <span>Signed in as</span>
-              <span id="dashboard-user-email" class="font-semibold text-slate-200 truncate max-w-[220px]"></span>
+            <div class="min-w-0">
+              <h2 id="topbar-title" class="text-base sm:text-lg font-extrabold text-white tracking-tight leading-none font-display truncate">Keypad</h2>
+              <p id="topbar-subtitle" class="text-[11px] font-medium text-emerald-300/80 mt-0.5 truncate">Global Wi-Fi Calling • callandroid-a0dd4</p>
             </div>
           </div>
 
-          <!-- Right Column: Dial Display + 12-Key DTMF Pad -->
-          <div class="lg:col-span-7 bg-[#131b29] border border-slate-800/90 rounded-3xl p-5 sm:p-6 shadow-xl flex flex-col justify-between gap-5">
-            <!-- Number Display & Backspace -->
-            <div class="bg-slate-950/80 border border-slate-800 rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3 min-h-[72px]">
-              <div class="min-w-0 flex-1">
-                <span class="block text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Target 4-Digit Number</span>
-                <input id="dial-display-input" type="text" inputmode="numeric" maxlength="4"
-                  oninput="handleManualDialInput(this.value)"
-                  placeholder="0000"
-                  class="w-full bg-transparent font-mono text-2xl sm:text-3xl font-extrabold tracking-[0.25em] text-white placeholder-slate-700 focus:outline-none mt-0.5" />
+          <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+            <!-- Quick DB/Wi-Fi Status Pill -->
+            <button type="button" onclick="runFirestoreFallbackCheck(true)"
+              class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-950/70 border border-emerald-500/20 text-[11px] font-semibold text-slate-200 hover:bg-slate-900 transition">
+              <span id="topbar-db-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+              <span id="topbar-db-label">Checking</span>
+            </button>
+
+            <!-- Quick 4-Digit ID Copy Pill -->
+            <button type="button" onclick="copyMyNumber()"
+              class="inline-flex items-center gap-1.5 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/25 px-3 py-1.5 rounded-full transition">
+              <span class="text-[10px] uppercase text-emerald-300/80 font-bold">ID</span>
+              <span id="topbar-my-number" class="font-mono font-bold text-xs text-lime-300 tracking-wider">----</span>
+              <i class="fa-regular fa-copy text-[10px] text-emerald-300"></i>
+            </button>
+
+            <!-- User Avatar & Role Badge -->
+            <div class="flex items-center gap-2 pl-2 border-l border-slate-800/80">
+              <div id="topbar-avatar"
+                class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-400 to-lime-400 text-slate-950 font-extrabold text-xs flex items-center justify-center shrink-0">
+                U
               </div>
-              <button id="backspace-btn" type="button" onclick="backspaceDial()"
-                title="Delete last digit"
-                class="w-11 h-11 rounded-2xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 flex items-center justify-center text-slate-300 transition shrink-0">
-                <i class="fa-solid fa-delete-left text-lg"></i>
-              </button>
-            </div>
-
-            <!-- 1-9, *, 0, # Dial Pad -->
-            <div class="grid grid-cols-3 gap-3 sm:gap-3.5 max-w-md mx-auto w-full my-auto">
-              <button type="button" data-digit="1" onclick="pressDialKey('1')" class="dial-key py-3.5 sm:py-4 rounded-2xl flex flex-col items-center justify-center">
-                <span class="text-xl sm:text-2xl font-bold text-white">1</span>
-                <span class="text-[9px] tracking-widest text-slate-400 font-semibold h-3"></span>
-              </button>
-              <button type="button" data-digit="2" onclick="pressDialKey('2')" class="dial-key py-3.5 sm:py-4 rounded-2xl flex flex-col items-center justify-center">
-                <span class="text-xl sm:text-2xl font-bold text-white">2</span>
-                <span class="text-[9px] tracking-widest text-slate-400 font-semibold h-3">ABC</span>
-              </button>
-              <button type="button" data-digit="3" onclick="pressDialKey('3')" class="dial-key py-3.5 sm:py-4 rounded-2xl flex flex-col items-center justify-center">
-                <span class="text-xl sm:text-2xl font-bold text-white">3</span>
-                <span class="text-[9px] tracking-widest text-slate-400 font-semibold h-3">DEF</span>
-              </button>
-
-              <button type="button" data-digit="4" onclick="pressDialKey('4')" class="dial-key py-3.5 sm:py-4 rounded-2xl flex flex-col items-center justify-center">
-                <span class="text-xl sm:text-2xl font-bold text-white">4</span>
-                <span class="text-[9px] tracking-widest text-slate-400 font-semibold h-3">GHI</span>
-              </button>
-              <button type="button" data-digit="5" onclick="pressDialKey('5')" class="dial-key py-3.5 sm:py-4 rounded-2xl flex flex-col items-center justify-center">
-                <span class="text-xl sm:text-2xl font-bold text-white">5</span>
-                <span class="text-[9px] tracking-widest text-slate-400 font-semibold h-3">JKL</span>
-              </button>
-              <button type="button" data-digit="6" onclick="pressDialKey('6')" class="dial-key py-3.5 sm:py-4 rounded-2xl flex flex-col items-center justify-center">
-                <span class="text-xl sm:text-2xl font-bold text-white">6</span>
-                <span class="text-[9px] tracking-widest text-slate-400 font-semibold h-3">MNO</span>
-              </button>
-
-              <button type="button" data-digit="7" onclick="pressDialKey('7')" class="dial-key py-3.5 sm:py-4 rounded-2xl flex flex-col items-center justify-center">
-                <span class="text-xl sm:text-2xl font-bold text-white">7</span>
-                <span class="text-[9px] tracking-widest text-slate-400 font-semibold h-3">PQRS</span>
-              </button>
-              <button type="button" data-digit="8" onclick="pressDialKey('8')" class="dial-key py-3.5 sm:py-4 rounded-2xl flex flex-col items-center justify-center">
-                <span class="text-xl sm:text-2xl font-bold text-white">8</span>
-                <span class="text-[9px] tracking-widest text-slate-400 font-semibold h-3">TUV</span>
-              </button>
-              <button type="button" data-digit="9" onclick="pressDialKey('9')" class="dial-key py-3.5 sm:py-4 rounded-2xl flex flex-col items-center justify-center">
-                <span class="text-xl sm:text-2xl font-bold text-white">9</span>
-                <span class="text-[9px] tracking-widest text-slate-400 font-semibold h-3">WXYZ</span>
-              </button>
-
-              <button type="button" data-digit="*" onclick="pressDialKey('*')" class="dial-key py-3.5 sm:py-4 rounded-2xl flex flex-col items-center justify-center">
-                <span class="text-xl sm:text-2xl font-bold text-slate-300">*</span>
-                <span class="text-[9px] tracking-widest text-slate-500 font-semibold h-3"></span>
-              </button>
-              <button type="button" data-digit="0" onclick="pressDialKey('0')" class="dial-key py-3.5 sm:py-4 rounded-2xl flex flex-col items-center justify-center">
-                <span class="text-xl sm:text-2xl font-bold text-white">0</span>
-                <span class="text-[9px] tracking-widest text-slate-400 font-semibold h-3">+ / BOT</span>
-              </button>
-              <button type="button" data-digit="#" onclick="pressDialKey('#')" class="dial-key py-3.5 sm:py-4 rounded-2xl flex flex-col items-center justify-center">
-                <span class="text-xl sm:text-2xl font-bold text-slate-300">#</span>
-                <span class="text-[9px] tracking-widest text-slate-500 font-semibold h-3"></span>
-              </button>
-            </div>
-
-            <!-- Primary Call Action Row -->
-            <div class="max-w-md mx-auto w-full flex items-center justify-center gap-3 pt-1">
-              <button type="button" onclick="clearDialInput()"
-                class="px-4 py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition active:scale-95">
-                Clear
-              </button>
-              <button id="place-call-btn" type="button" onclick="dialCurrentNumber()"
-                class="flex-1 py-3.5 px-6 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-slate-950 font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2.5 transition">
-                <i class="fa-solid fa-phone"></i>
-                <span>Call Over Wi-Fi</span>
-              </button>
-            </div>
-          </div>
-        </section>
-
-        <!-- =============================================================== -->
-        <!-- TAB 2: CONTACTS & CALL HISTORY WORKSPACE                      -->
-        <!-- =============================================================== -->
-        <section id="tab-panel-contacts" class="hidden max-w-6xl mx-auto grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-
-          <!-- Contacts Column -->
-          <div class="lg:col-span-6 bg-[#131b29] border border-slate-800/90 rounded-3xl p-5 shadow-xl space-y-4">
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <h3 class="font-extrabold text-base sm:text-lg text-white">Contacts</h3>
-                <p class="text-xs text-slate-400">Saved 4-digit Wi-Fi numbers</p>
+              <div class="hidden sm:flex flex-col leading-none">
+                <span id="topbar-user-name" class="text-xs font-bold text-white max-w-[120px] truncate">User</span>
+                <span id="topbar-role-badge" class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 mt-0.5">User</span>
               </div>
-              <button type="button" onclick="openContactModal()"
-                class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition active:scale-95 flex items-center gap-1.5">
-                <i class="fa-solid fa-user-plus"></i>
-                <span>Add Contact</span>
-              </button>
             </div>
 
-            <div class="relative">
-              <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-              <input id="contact-search-input" type="text" oninput="renderContacts()"
-                placeholder="Search by name or 4-digit number..."
-                class="w-full pl-9 pr-4 py-2.5 rounded-2xl bg-slate-900 border border-slate-800 focus:border-emerald-500 focus:outline-none text-xs sm:text-sm text-white placeholder-slate-500" />
-            </div>
-
-            <div id="contacts-list" class="space-y-2.5 max-h-[520px] overflow-y-auto pr-0.5">
-              <!-- Populated dynamically -->
-            </div>
+            <!-- Mobile Sign Out -->
+            <button type="button" onclick="signOutUser()" title="Sign Out"
+              class="md:hidden p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-rose-300">
+              <i data-lucide="log-out" class="w-4 h-4"></i>
+            </button>
           </div>
+        </header>
 
-          <!-- Call History Column -->
-          <div class="lg:col-span-6 bg-[#131b29] border border-slate-800/90 rounded-3xl p-5 shadow-xl space-y-4">
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <h3 class="font-extrabold text-base sm:text-lg text-white">Call History</h3>
-                <p class="text-xs text-slate-400">Sent, Declined & Initiated call logs</p>
-              </div>
-              <button type="button" onclick="clearCallHistory()"
-                class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-500/20 hover:text-rose-300 hover:border-rose-500/30 border border-slate-700 text-xs font-semibold text-slate-300 transition active:scale-95">
-                <i class="fa-regular fa-trash-can mr-1"></i>Clear
-              </button>
-            </div>
+        <!-- MAIN SCROLLABLE WORKSPACE AREA -->
+        <div class="flex-1 h-full overflow-y-auto p-4 sm:p-6 lg:p-8 pb-24 md:pb-8">
 
-            <div id="call-history-list" class="space-y-2.5 max-h-[570px] overflow-y-auto pr-0.5">
-              <!-- Populated dynamically -->
-            </div>
-          </div>
-        </section>
+          <!-- =============================================================== -->
+          <!-- TAB 1: KEYPAD WORKSPACE (Hidden for Admin)                      -->
+          <!-- =============================================================== -->
+          <section id="tab-panel-keypad" class="h-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
 
-        <!-- =============================================================== -->
-        <!-- TAB 3: SETTINGS & RINGTONE STUDIO WORKSPACE                     -->
-        <!-- =============================================================== -->
-        <section id="tab-panel-settings" class="hidden max-w-6xl mx-auto space-y-6">
-          <div>
-            <h2 class="text-2xl font-extrabold text-white tracking-tight">Settings & Ringtone Studio</h2>
-            <p class="text-sm text-slate-400 mt-1">Manage your Wi-Fi profile, Firestore database check, ringtones, and session.</p>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <!-- Left Column: Profile, Firestore Status & Session Actions -->
-            <div class="lg:col-span-5 space-y-5">
-              <!-- Profile Card -->
-              <div class="bg-[#131b29] border border-slate-800/90 rounded-3xl p-5 shadow-xl flex items-center justify-between gap-4 flex-wrap">
-                <div class="flex items-center gap-3.5 min-w-0">
-                  <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center text-slate-950 font-extrabold text-lg shrink-0">
-                    <span id="settings-avatar-letter">U</span>
+            <!-- Left Column: Assigned 4-Digit Wi-Fi Line & Quick Actions -->
+            <div class="lg:col-span-5 flex flex-col gap-4">
+              <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-lime-300">Your Wi-Fi Phone Number</p>
+                    <p class="text-xs text-slate-400 mt-0.5">Share this 4-digit code to receive Wi-Fi calls</p>
                   </div>
-                  <div class="min-w-0">
-                    <h4 id="settings-display-name" class="font-bold text-base text-white truncate">User</h4>
-                    <p id="settings-user-email" class="text-xs text-slate-400 truncate">email@example.com</p>
-                  </div>
-                </div>
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl px-3.5 py-2 text-right">
-                  <span class="block text-[10px] uppercase tracking-wider text-slate-400 font-semibold">4-Digit ID</span>
-                  <span id="settings-my-number" class="font-mono font-extrabold text-base text-emerald-400 tracking-widest">----</span>
-                </div>
-              </div>
-
-              <!-- Firestore Database Status & Fallback Check Card -->
-              <div class="bg-[#131b29] border border-slate-800/90 rounded-3xl p-5 shadow-xl space-y-3">
-                <div class="flex items-start justify-between gap-3">
-                  <div class="flex items-center gap-3 min-w-0">
-                    <div id="settings-db-icon-wrap"
-                      class="w-10 h-10 rounded-2xl bg-amber-500/15 text-amber-400 border border-amber-500/30 flex items-center justify-center shrink-0">
-                      <i class="fa-solid fa-database text-sm"></i>
-                    </div>
-                    <div class="min-w-0">
-                      <div class="flex items-center gap-2 flex-wrap">
-                        <h4 class="font-extrabold text-sm text-white">Firestore Database</h4>
-                        <span id="settings-db-badge"
-                          class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
-                          Checking...
-                        </span>
-                      </div>
-                      <p id="settings-db-detail" class="text-xs text-slate-400 mt-0.5">
-                        Testing Firestore reachability for callandroid-a0dd4...
-                      </p>
-                    </div>
-                  </div>
-                  <button id="check-firestore-btn" type="button" onclick="runFirestoreFallbackCheck(true)"
-                    class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 text-xs font-bold shrink-0 transition active:scale-95">
-                    <i class="fa-solid fa-rotate mr-1 text-emerald-400"></i>Check
+                  <button type="button" onclick="copyMyNumber()"
+                    class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-xs font-semibold text-slate-200 border border-emerald-500/25 transition active:scale-95">
+                    <i class="fa-regular fa-copy mr-1.5 text-emerald-400"></i>Copy
                   </button>
                 </div>
 
-                <div class="text-[11px] font-mono text-slate-400 bg-slate-950/80 border border-slate-800 rounded-2xl px-3.5 py-2 flex items-center justify-between gap-2 flex-wrap">
-                  <span>Mode: <strong id="settings-db-mode-text" class="text-amber-300">PROBING</strong></span>
-                  <span id="settings-db-last-checked">Last check: never</span>
+                <div class="flex items-center justify-between bg-slate-950/80 border border-emerald-500/20 rounded-2xl px-5 py-4">
+                  <span id="keypad-my-number" class="font-mono text-3xl sm:text-4xl font-extrabold tracking-[0.28em] text-lime-300">
+                    ----
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-1 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    Online
+                  </span>
                 </div>
+
+                <div class="grid grid-cols-2 gap-2.5 pt-1">
+                  <button type="button" onclick="placeOutgoingCall('0000', 'Echo & Voice Test Bot')"
+                    class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-bold transition active:scale-95">
+                    <i class="fa-solid fa-wave-square"></i>
+                    <span>Dial 0000 Test Bot</span>
+                  </button>
+                  <button type="button" onclick="simulateIncomingTestCall()"
+                    class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-300 text-xs font-bold transition active:scale-95">
+                    <i class="fa-solid fa-bell"></i>
+                    <span>Test Ring</span>
+                  </button>
+                </div>
+
+                <!-- Installed App Notification Permission Button -->
+                <button id="enable-notif-btn" type="button" onclick="requestInstalledAppNotifications(true)"
+                  class="w-full flex items-center justify-between gap-2 py-2.5 px-3.5 rounded-2xl bg-slate-950/70 hover:bg-slate-900 border border-slate-800 text-xs font-bold text-slate-200 transition active:scale-[0.99]">
+                  <span class="flex items-center gap-2 min-w-0">
+                    <i id="notif-status-icon" class="fa-solid fa-bell text-amber-400 shrink-0"></i>
+                    <span id="enable-notif-label" class="truncate">Enable App Notifications</span>
+                  </span>
+                  <span id="notif-permission-badge" class="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 shrink-0">
+                    Check
+                  </span>
+                </button>
               </div>
 
-              <!-- Account Actions: Sign Out & Delete Account -->
-              <div class="bg-[#131b29] border border-slate-800/90 rounded-3xl p-5 shadow-xl space-y-3">
-                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Account Session</h4>
-                <button type="button" onclick="signOutUser()"
-                  class="w-full px-4 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-bold border border-slate-700 transition active:scale-[0.99] flex items-center justify-between">
-                  <span class="flex items-center gap-2.5">
-                    <i class="fa-solid fa-right-from-bracket text-emerald-400"></i>
-                    <span>Sign Out</span>
-                  </span>
-                  <i class="fa-solid fa-chevron-right text-xs text-slate-500"></i>
-                </button>
+              <!-- Matched Contact Preview Card -->
+              <div id="dialed-contact-card" class="hidden glass-card border-emerald-400/40 rounded-2xl p-4 items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-2xl bg-emerald-500/15 text-lime-300 flex items-center justify-center font-bold shrink-0">
+                    <i class="fa-solid fa-user"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <p id="dialed-match-name" class="font-bold text-sm text-white truncate">Saved Contact</p>
+                    <p id="dialed-match-sub" class="text-xs text-emerald-400 font-mono">4-digit match</p>
+                  </div>
+                </div>
+                <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300">Contact</span>
+              </div>
 
-                <button type="button" onclick="openDeleteAccountModal()"
-                  class="w-full px-4 py-3 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs sm:text-sm font-bold border border-rose-500/30 transition active:scale-[0.99] flex items-center justify-between">
-                  <span class="flex items-center gap-2.5">
-                    <i class="fa-solid fa-user-xmark text-rose-400"></i>
-                    <span>Delete Account</span>
-                  </span>
-                  <i class="fa-solid fa-triangle-exclamation text-xs text-rose-400"></i>
-                </button>
+              <!-- Signed-in Account Strip -->
+              <div class="glass-card-subtle rounded-2xl px-4 py-3 flex items-center justify-between text-xs text-slate-400">
+                <span>Signed in as</span>
+                <span id="dashboard-user-label" class="font-semibold text-emerald-200 truncate max-w-[220px]"></span>
               </div>
             </div>
 
-            <!-- Right Column: Ringtone Studio -->
-            <div class="lg:col-span-7 bg-[#131b29] border border-slate-800/90 rounded-3xl p-5 sm:p-6 shadow-xl space-y-5">
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <div>
-                  <h3 class="font-extrabold text-base sm:text-lg text-white">Ringtone Studio</h3>
-                  <p class="text-xs text-slate-400">Select a ringtone, upload MP3/WAV files, or compose an 8-step synth melody</p>
+            <!-- Right Column: Dial Display + 12-Key DTMF Pad -->
+            <div class="lg:col-span-7 glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-5">
+              <!-- Number Display & Backspace -->
+              <div class="bg-slate-950/80 border border-emerald-500/20 rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3 min-h-[72px]">
+                <div class="min-w-0 flex-1">
+                  <span class="block text-[10px] uppercase tracking-wider text-emerald-400/80 font-semibold">Target 4-Digit Number</span>
+                  <input id="dial-display-input" type="text" inputmode="numeric" maxlength="4"
+                    oninput="handleManualDialInput(this.value)"
+                    placeholder="0000"
+                    class="w-full bg-transparent font-mono text-2xl sm:text-3xl font-extrabold tracking-[0.25em] text-white placeholder-slate-700 focus:outline-none mt-0.5" />
                 </div>
-                <button type="button" onclick="stopRingtonePreview()"
-                  class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 border border-slate-700 transition">
-                  <i class="fa-solid fa-stop mr-1 text-rose-400"></i>Stop Preview
+                <button id="backspace-btn" type="button" onclick="backspaceDial()"
+                  title="Delete last digit"
+                  class="w-11 h-11 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-700/70 active:scale-95 flex items-center justify-center text-slate-300 transition shrink-0">
+                  <i class="fa-solid fa-delete-left text-lg"></i>
                 </button>
               </div>
 
-              <!-- Ringtone List -->
-              <div id="ringtone-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <!-- 1-9, *, 0, # Dial Pad -->
+              <div class="grid grid-cols-3 gap-3 sm:gap-3.5 max-w-md mx-auto w-full my-auto">
+                <button type="button" data-digit="1" onclick="pressDialKey('1')" class="dial-key py-3.5 sm:py-4 rounded-2xl flex flex-col items-center justify-center">
+                  <span class="text-xl sm:text-2xl font-bold text-white">1</span>
+                  <span class="text-[9px] tracking-widest text-slate-400 font-semibold h-3"></span>
+                </button>
+                <button type="button" data-digit="2" onclick="pressDialKey('2')" class="dial-key py-3.5 sm:py-4 rounded-2xl flex flex-col items-center justify-center">
+                  <span class="text-xl sm:text-2xl font-bold text-white">2</span>
+                  <span class="text-[9px] tracking-widest text-slate-400 font-semibold h-3">ABC</span>
+                </button>
+                <button type="button" data-digit="3" onclick="pressDialKey('3')" class="dial-key py-3.5 sm:py-4 rounded-2xl flex flex-col items-center justify-center">
+                  <span class="text-xl sm:text-2xl font-bold text-white">3</span>
+                  <span class="text-[9px] tracking-widest text-slate-400 font-semibold h-3">DEF</span>
+                </button>
+
+                <button type="button" data-digit="4" onclick="pressDialKey('4')" class="dial-key py-3.5 sm:py-4 rounded-2xl flex flex-col items-center justify-center">
+                  <span class="text-xl sm:text-2xl font-bold text-white">4</span>
+                  <span class="text-[9px] tracking-widest text-slate-400 font-semibold h-3">GHI</span>
+                </button>
+                <button type="button" data-digit="5" onclick="pressDialKey('5')" class="dial-key py-3.5 sm:py-4 rounded-2xl flex flex-col items-center justify-center">
+                  <span class="text-xl sm:text-2xl font-bold text-white">5</span>
+                  <span class="text-[9px] tracking-widest text-slate-400 font-semibold h-3">JKL</span>
+                </button>
+                <button type="button" data-digit="6" onclick="pressDialKey('6')" class="dial-key py-3.5 sm:py-4 rounded-2xl flex flex-col items-center justify-center">
+                  <span class="text-xl sm:text-2xl font-bold text-white">6</span>
+                  <span class="text-[9px] tracking-widest text-slate-400 font-semibold h-3">MNO</span>
+                </button>
+
+                <button type="button" data-digit="7" onclick="pressDialKey('7')" class="dial-key py-3.5 sm:py-4 rounded-2xl flex flex-col items-center justify-center">
+                  <span class="text-xl sm:text-2xl font-bold text-white">7</span>
+                  <span class="text-[9px] tracking-widest text-slate-400 font-semibold h-3">PQRS</span>
+                </button>
+                <button type="button" data-digit="8" onclick="pressDialKey('8')" class="dial-key py-3.5 sm:py-4 rounded-2xl flex flex-col items-center justify-center">
+                  <span class="text-xl sm:text-2xl font-bold text-white">8</span>
+                  <span class="text-[9px] tracking-widest text-slate-400 font-semibold h-3">TUV</span>
+                </button>
+                <button type="button" data-digit="9" onclick="pressDialKey('9')" class="dial-key py-3.5 sm:py-4 rounded-2xl flex flex-col items-center justify-center">
+                  <span class="text-xl sm:text-2xl font-bold text-white">9</span>
+                  <span class="text-[9px] tracking-widest text-slate-400 font-semibold h-3">WXYZ</span>
+                </button>
+
+                <button type="button" data-digit="*" onclick="pressDialKey('*')" class="dial-key py-3.5 sm:py-4 rounded-2xl flex flex-col items-center justify-center">
+                  <span class="text-xl sm:text-2xl font-bold text-slate-300">*</span>
+                  <span class="text-[9px] tracking-widest text-slate-500 font-semibold h-3"></span>
+                </button>
+                <button type="button" data-digit="0" onclick="pressDialKey('0')" class="dial-key py-3.5 sm:py-4 rounded-2xl flex flex-col items-center justify-center">
+                  <span class="text-xl sm:text-2xl font-bold text-white">0</span>
+                  <span class="text-[9px] tracking-widest text-slate-400 font-semibold h-3">+ / BOT</span>
+                </button>
+                <button type="button" data-digit="#" onclick="pressDialKey('#')" class="dial-key py-3.5 sm:py-4 rounded-2xl flex flex-col items-center justify-center">
+                  <span class="text-xl sm:text-2xl font-bold text-slate-300">#</span>
+                  <span class="text-[9px] tracking-widest text-slate-500 font-semibold h-3"></span>
+                </button>
+              </div>
+
+              <!-- Primary Call Action Row -->
+              <div class="max-w-md mx-auto w-full flex items-center justify-center gap-3 pt-1">
+                <button type="button" onclick="clearDialInput()"
+                  class="px-4 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-700/70 text-slate-300 text-xs font-bold transition active:scale-95">
+                  Clear
+                </button>
+                <button id="place-call-btn" type="button" onclick="dialCurrentNumber()"
+                  class="flex-1 py-3.5 px-6 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-slate-950 font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2.5 transition">
+                  <i class="fa-solid fa-phone"></i>
+                  <span>Call Over Wi-Fi</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- =============================================================== -->
+          <!-- TAB 2: CONTACTS & CALL HISTORY WORKSPACE (Hidden for Admin)     -->
+          <!-- =============================================================== -->
+          <section id="tab-panel-contacts" class="hidden max-w-6xl mx-auto grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+            <!-- Contacts Column -->
+            <div class="lg:col-span-6 glass-card rounded-3xl p-5 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-extrabold text-base sm:text-lg text-white">Contacts</h3>
+                  <p class="text-xs text-slate-400">Saved 4-digit Wi-Fi numbers</p>
+                </div>
+                <button type="button" onclick="openContactModal()"
+                  class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition active:scale-95 flex items-center gap-1.5">
+                  <i class="fa-solid fa-user-plus"></i>
+                  <span>Add Contact</span>
+                </button>
+              </div>
+
+              <div class="relative">
+                <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input id="contact-search-input" type="text" oninput="renderContacts()"
+                  placeholder="Search by name or 4-digit number..."
+                  class="w-full pl-9 pr-4 py-2.5 rounded-2xl bg-slate-950/70 border border-slate-800 focus:border-emerald-500 focus:outline-none text-xs sm:text-sm text-white placeholder-slate-500" />
+              </div>
+
+              <div id="contacts-list" class="space-y-2.5 max-h-[520px] overflow-y-auto pr-0.5">
                 <!-- Populated dynamically -->
               </div>
+            </div>
 
-              <!-- Upload MP3 / WAV -->
-              <div class="bg-slate-950/70 border border-dashed border-slate-700 rounded-2xl p-4 flex items-center justify-between gap-3 flex-wrap">
+            <!-- Call History Column -->
+            <div class="lg:col-span-6 glass-card rounded-3xl p-5 space-y-4">
+              <div class="flex items-center justify-between gap-2">
                 <div>
-                  <p class="text-xs sm:text-sm font-bold text-white">Upload Audio File (.mp3 or .wav)</p>
-                  <p class="text-[11px] text-slate-400">Select an MP3 or WAV ringtone from your device</p>
+                  <h3 class="font-extrabold text-base sm:text-lg text-white">Call History</h3>
+                  <p class="text-xs text-slate-400">Sent, Declined & Initiated call logs</p>
                 </div>
-                <label class="cursor-pointer px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition active:scale-95">
-                  <i class="fa-solid fa-file-audio mr-1.5"></i>Choose File
-                  <input id="ringtone-file-input" type="file" accept=".mp3,.wav,audio/mpeg,audio/wav" onchange="handleRingtoneUpload(event)" class="hidden" />
-                </label>
+                <button type="button" onclick="clearCallHistory()"
+                  class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-rose-500/20 hover:text-rose-300 hover:border-rose-500/30 border border-slate-700 text-xs font-semibold text-slate-300 transition active:scale-95">
+                  <i class="fa-regular fa-trash-can mr-1"></i>Clear
+                </button>
               </div>
 
-              <!-- Custom 8-Step Synth Ringtone Maker -->
-              <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4 space-y-4">
+              <div id="call-history-list" class="space-y-2.5 max-h-[570px] overflow-y-auto pr-0.5">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </section>
+
+          <!-- =============================================================== -->
+          <!-- TAB 3: ADMIN PANEL (ADMIN ONLY)                                 -->
+          <!-- =============================================================== -->
+          <section id="tab-panel-admin" class="hidden max-w-6xl mx-auto space-y-6">
+            <!-- Admin Stats Strip -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="glass-card rounded-2xl p-4">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Users</p>
+                <p id="admin-stat-users" class="text-2xl font-extrabold text-white mt-1 font-display">0</p>
+              </div>
+              <div class="glass-card rounded-2xl p-4">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Active Lines</p>
+                <p id="admin-stat-active" class="text-2xl font-extrabold text-lime-300 mt-1 font-display">0</p>
+              </div>
+              <div class="glass-card rounded-2xl p-4">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Pending Approvals</p>
+                <p id="admin-stat-pending" class="text-2xl font-extrabold text-amber-300 mt-1 font-display">0</p>
+              </div>
+              <div class="glass-card rounded-2xl p-4">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-rose-400">Banned Users</p>
+                <p id="admin-stat-banned" class="text-2xl font-extrabold text-rose-300 mt-1 font-display">0</p>
+              </div>
+            </div>
+
+            <!-- Pending Account Approvals (3rd+ Accounts per Person) -->
+            <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
+              <div class="flex items-center justify-between gap-3 flex-wrap">
+                <div>
+                  <h3 class="font-extrabold text-base sm:text-lg text-white flex items-center gap-2">
+                    <i class="fa-solid fa-user-clock text-amber-400"></i>
+                    <span>Pending Account Approvals</span>
+                  </h3>
+                  <p class="text-xs text-slate-400 mt-0.5">Requests from people who already have 2 accounts registered</p>
+                </div>
+                <button type="button" onclick="refreshAdminData()"
+                  class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-emerald-500/25 text-xs font-bold text-emerald-300 transition active:scale-95">
+                  <i class="fa-solid fa-rotate mr-1.5"></i>Refresh
+                </button>
+              </div>
+
+              <div id="admin-pending-list" class="space-y-2.5">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <!-- User Directory & Controls -->
+            <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
+              <div class="flex items-center justify-between gap-3 flex-wrap">
+                <div>
+                  <h3 class="font-extrabold text-base sm:text-lg text-white flex items-center gap-2">
+                    <i class="fa-solid fa-users-gear text-emerald-400"></i>
+                    <span>User Directory & Controls</span>
+                  </h3>
+                  <p class="text-xs text-slate-400 mt-0.5">Ban/unban users, change 4-digit phone numbers, reset passwords, or inspect call history</p>
+                </div>
+                <div class="relative w-full sm:w-64">
+                  <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                  <input id="admin-user-search" type="text" oninput="renderAdminUsers()"
+                    placeholder="Search user, name, or ID..."
+                    class="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-950/70 border border-slate-800 focus:border-emerald-500 focus:outline-none text-xs text-white placeholder-slate-500" />
+                </div>
+              </div>
+
+              <div id="admin-users-list" class="space-y-3">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </section>
+
+          <!-- =============================================================== -->
+          <!-- TAB 4: SETTINGS & RINGTONE STUDIO WORKSPACE                     -->
+          <!-- =============================================================== -->
+          <section id="tab-panel-settings" class="hidden max-w-6xl mx-auto space-y-6">
+            <div>
+              <h2 class="text-2xl font-extrabold text-white tracking-tight font-display">Settings & Ringtone Studio</h2>
+              <p class="text-sm text-slate-400 mt-1">Manage your Wi-Fi profile, Firestore database check, ringtones, and session.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <!-- Left Column: Profile, Firestore Status & Session Actions -->
+              <div class="lg:col-span-5 space-y-5">
+                <!-- Profile Card -->
+                <div class="glass-card rounded-3xl p-5 flex items-center justify-between gap-4 flex-wrap">
+                  <div class="flex items-center gap-3.5 min-w-0">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400 to-lime-400 flex items-center justify-center text-slate-950 font-extrabold text-lg shrink-0">
+                      <span id="settings-avatar-letter">U</span>
+                    </div>
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-2">
+                        <h4 id="settings-display-name" class="font-bold text-base text-white truncate">User</h4>
+                        <span id="settings-role-pill" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">User</span>
+                      </div>
+                      <p id="settings-username-label" class="text-xs text-slate-400 font-mono truncate">@username</p>
+                    </div>
+                  </div>
+                  <div class="bg-slate-950/70 border border-emerald-500/20 rounded-2xl px-3.5 py-2 text-right">
+                    <span class="block text-[10px] uppercase tracking-wider text-slate-400 font-semibold">4-Digit ID</span>
+                    <span id="settings-my-number" class="font-mono font-extrabold text-base text-lime-300 tracking-widest">----</span>
+                  </div>
+                </div>
+
+                <!-- Firestore Database Status & Fallback Check Card -->
+                <div class="glass-card rounded-3xl p-5 space-y-3">
+                  <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <div id="settings-db-icon-wrap"
+                        class="w-10 h-10 rounded-2xl bg-amber-500/15 text-amber-400 border border-amber-500/30 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-database text-sm"></i>
+                      </div>
+                      <div class="min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                          <h4 class="font-extrabold text-sm text-white">Firestore Database</h4>
+                          <span id="settings-db-badge"
+                            class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                            Checking...
+                          </span>
+                        </div>
+                        <p id="settings-db-detail" class="text-xs text-slate-400 mt-0.5">
+                          Testing Firestore reachability for callandroid-a0dd4...
+                        </p>
+                      </div>
+                    </div>
+                    <button id="check-firestore-btn" type="button" onclick="runFirestoreFallbackCheck(true)"
+                      class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-100 border border-emerald-500/25 text-xs font-bold shrink-0 transition active:scale-95">
+                      <i class="fa-solid fa-rotate mr-1 text-emerald-400"></i>Check
+                    </button>
+                  </div>
+
+                  <div class="text-[11px] font-mono text-slate-400 bg-slate-950/80 border border-slate-800 rounded-2xl px-3.5 py-2 flex items-center justify-between gap-2 flex-wrap">
+                    <span>Mode: <strong id="settings-db-mode-text" class="text-amber-300">PROBING</strong></span>
+                    <span id="settings-db-last-checked">Last check: never</span>
+                  </div>
+                </div>
+
+                <!-- Account Actions: Sign Out & Delete Account (Protected for Admin) -->
+                <div class="glass-card rounded-3xl p-5 space-y-3">
+                  <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Account Session</h4>
+                  <button type="button" onclick="signOutUser()"
+                    class="w-full px-4 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold border border-slate-700/80 transition active:scale-[0.99] flex items-center justify-between">
+                    <span class="flex items-center gap-2.5">
+                      <i class="fa-solid fa-right-from-bracket text-emerald-400"></i>
+                      <span>Sign Out</span>
+                    </span>
+                    <i class="fa-solid fa-chevron-right text-xs text-slate-500"></i>
+                  </button>
+
+                  <button id="settings-delete-account-btn" type="button" onclick="openDeleteAccountModal()"
+                    class="w-full px-4 py-3 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs sm:text-sm font-bold border border-rose-500/30 transition active:scale-[0.99] flex items-center justify-between">
+                    <span class="flex items-center gap-2.5">
+                      <i class="fa-solid fa-user-xmark text-rose-400"></i>
+                      <span>Delete Account</span>
+                    </span>
+                    <i class="fa-solid fa-triangle-exclamation text-xs text-rose-400"></i>
+                  </button>
+
+                  <div id="admin-protected-notice" class="hidden p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 text-xs text-emerald-200 flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-lime-300 shrink-0"></i>
+                    <span>This System Admin account is protected and cannot be deleted.</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Column: Ringtone Studio -->
+              <div class="lg:col-span-7 glass-card rounded-3xl p-5 sm:p-6 space-y-5">
                 <div class="flex items-center justify-between gap-2 flex-wrap">
                   <div>
-                    <p class="text-xs sm:text-sm font-bold text-white">Custom 8-Step Synth Ringtone Maker</p>
-                    <p class="text-[11px] text-slate-400">Tap steps to cycle musical notes, then preview or save</p>
+                    <h3 class="font-extrabold text-base sm:text-lg text-white">Ringtone Studio</h3>
+                    <p class="text-xs text-slate-400">Select a ringtone, upload MP3/WAV files, or compose an 8-step synth melody</p>
                   </div>
-                  <div class="flex items-center gap-2">
-                    <button type="button" onclick="previewSynthSteps()"
-                      class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-emerald-300 border border-slate-700 transition">
-                      <i class="fa-solid fa-play mr-1"></i>Play
-                    </button>
-                    <button type="button" onclick="saveCustomSynthRingtone()"
-                      class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition">
-                      <i class="fa-solid fa-check mr-1"></i>Save Synth
-                    </button>
-                  </div>
+                  <button type="button" onclick="stopRingtonePreview()"
+                    class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-xs font-semibold text-slate-300 border border-slate-700 transition">
+                    <i class="fa-solid fa-stop mr-1 text-rose-400"></i>Stop Preview
+                  </button>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                  <input id="synth-ringtone-name" type="text" placeholder="My Synth Ringtone"
-                    class="sm:col-span-2 px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-500 focus:outline-none text-xs text-white" />
-                  <select id="synth-waveform-select"
-                    class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-500 focus:outline-none text-xs text-white">
-                    <option value="triangle">Triangle Wave</option>
-                    <option value="sine">Sine Wave</option>
-                    <option value="square">Square Wave</option>
-                    <option value="sawtooth">Sawtooth Wave</option>
-                  </select>
-                </div>
-
-                <div id="synth-steps-container" class="grid grid-cols-4 sm:grid-cols-8 gap-2">
+                <!-- Ringtone List -->
+                <div id="ringtone-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <!-- Populated dynamically -->
+                </div>
+
+                <!-- Upload MP3 / WAV -->
+                <div class="bg-slate-950/70 border border-dashed border-emerald-500/25 rounded-2xl p-4 flex items-center justify-between gap-3 flex-wrap">
+                  <div>
+                    <p class="text-xs sm:text-sm font-bold text-white">Upload Audio File (.mp3 or .wav)</p>
+                    <p class="text-[11px] text-slate-400">Select an MP3 or WAV ringtone from your device</p>
+                  </div>
+                  <label class="cursor-pointer px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition active:scale-95">
+                    <i class="fa-solid fa-file-audio mr-1.5"></i>Choose File
+                    <input id="ringtone-file-input" type="file" accept=".mp3,.wav,audio/mpeg,audio/wav" onchange="handleRingtoneUpload(event)" class="hidden" />
+                  </label>
+                </div>
+
+                <!-- Custom 8-Step Synth Ringtone Maker -->
+                <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4 space-y-4">
+                  <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <div>
+                      <p class="text-xs sm:text-sm font-bold text-white">Custom 8-Step Synth Ringtone Maker</p>
+                      <p class="text-[11px] text-slate-400">Tap steps to cycle musical notes, then preview or save</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <button type="button" onclick="previewSynthSteps()"
+                        class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-xs font-bold text-emerald-300 border border-slate-700 transition">
+                        <i class="fa-solid fa-play mr-1"></i>Play
+                      </button>
+                      <button type="button" onclick="saveCustomSynthRingtone()"
+                        class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition">
+                        <i class="fa-solid fa-check mr-1"></i>Save Synth
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <input id="synth-ringtone-name" type="text" placeholder="My Synth Ringtone"
+                      class="sm:col-span-2 px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-500 focus:outline-none text-xs text-white" />
+                    <select id="synth-waveform-select"
+                      class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-500 focus:outline-none text-xs text-white">
+                      <option value="triangle">Triangle Wave</option>
+                      <option value="sine">Sine Wave</option>
+                      <option value="square">Square Wave</option>
+                      <option value="sawtooth">Sawtooth Wave</option>
+                    </select>
+                  </div>
+
+                  <div id="synth-steps-container" class="grid grid-cols-4 sm:grid-cols-8 gap-2">
+                    <!-- Populated dynamically -->
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
+        </div>
       </div>
 
-      <!-- MOBILE BOTTOM NAVIGATION BAR (Shown only on mobile screens) -->
+      <!-- MOBILE BOTTOM NAVIGATION BAR -->
       <nav id="mobile-bottom-nav"
-        class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[#0f1622]/95 backdrop-blur-md border-t border-slate-800 px-2 py-1.5 grid grid-cols-3 gap-1">
+        class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[#0f1622]/95 backdrop-blur-xl border-t border-emerald-500/20 px-2 py-1.5 flex items-center justify-around gap-1">
         <button id="mobile-tab-keypad" type="button" onclick="switchDashboardTab('keypad')"
-          class="flex flex-col items-center justify-center py-1.5 rounded-xl text-emerald-400 bg-emerald-500/10 font-bold text-[11px] gap-1 transition">
+          class="flex-1 flex flex-col items-center justify-center py-1.5 rounded-xl text-emerald-400 bg-emerald-500/10 font-bold text-[11px] gap-1 transition">
           <i class="fa-solid fa-th text-base"></i>
           <span>Keypad</span>
         </button>
         <button id="mobile-tab-contacts" type="button" onclick="switchDashboardTab('contacts')"
-          class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 font-semibold text-[11px] gap-1 transition">
+          class="flex-1 flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 font-semibold text-[11px] gap-1 transition">
           <i class="fa-solid fa-address-book text-base"></i>
-          <span>Contacts / History</span>
+          <span>Contacts</span>
+        </button>
+        <button id="mobile-tab-admin" type="button" onclick="switchDashboardTab('admin')"
+          class="hidden flex-1 flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 font-semibold text-[11px] gap-1 transition relative">
+          <i class="fa-solid fa-shield-halved text-base"></i>
+          <span>Admin</span>
+          <span id="mobile-pending-badge" class="hidden absolute top-1 right-4 text-[9px] font-extrabold px-1.5 rounded-full bg-amber-400 text-slate-950">0</span>
         </button>
         <button id="mobile-tab-settings" type="button" onclick="switchDashboardTab('settings')"
-          class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 font-semibold text-[11px] gap-1 transition">
+          class="flex-1 flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 font-semibold text-[11px] gap-1 transition">
           <i class="fa-solid fa-sliders text-base"></i>
           <span>Settings</span>
         </button>
@@ -755,18 +907,18 @@
     <div id="incoming-call-overlay"
       class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-lg flex-col items-center justify-between py-12 px-6">
       <div class="text-center space-y-1">
-        <span class="text-xs uppercase tracking-widest text-emerald-400 font-bold">Incoming Wi-Fi Call</span>
+        <span class="text-xs uppercase tracking-widest text-lime-300 font-bold">Incoming Wi-Fi Call</span>
         <p class="text-xs text-slate-400">CallAndroid Global Line</p>
       </div>
 
       <div class="flex flex-col items-center text-center space-y-4">
         <div id="incoming-caller-avatar"
-          class="w-24 h-24 rounded-full bg-gradient-to-br from-emerald-400 to-teal-400 text-slate-950 font-extrabold text-3xl flex items-center justify-center pulse-ring">
+          class="w-24 h-24 rounded-full bg-gradient-to-br from-emerald-400 to-lime-400 text-slate-950 font-extrabold text-3xl flex items-center justify-center pulse-ring">
           ?
         </div>
         <div>
           <h3 id="incoming-caller-name" class="text-2xl font-extrabold text-white">Caller</h3>
-          <p id="incoming-caller-number" class="font-mono text-lg text-emerald-400 tracking-widest mt-1">0000</p>
+          <p id="incoming-caller-number" class="font-mono text-lg text-lime-300 tracking-widest mt-1">0000</p>
         </div>
       </div>
 
@@ -795,19 +947,19 @@
       <audio id="remote-audio-element" autoplay playsinline></audio>
 
       <div class="text-center space-y-1">
-        <span class="text-xs uppercase tracking-widest text-emerald-400 font-bold">Wi-Fi Voice Call</span>
+        <span class="text-xs uppercase tracking-widest text-lime-300 font-bold">Wi-Fi Voice Call</span>
         <p id="active-call-status" class="text-xs font-mono text-emerald-300">Calling...</p>
         <p id="active-call-rtc-diag" class="text-[10px] font-mono text-slate-400">RTC: idle • ICE: new</p>
       </div>
 
       <div class="flex flex-col items-center text-center space-y-4">
         <div id="active-call-avatar"
-          class="w-24 h-24 rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 text-slate-950 font-extrabold text-3xl flex items-center justify-center shadow-2xl">
+          class="w-24 h-24 rounded-full bg-gradient-to-br from-emerald-400 to-lime-400 text-slate-950 font-extrabold text-3xl flex items-center justify-center shadow-2xl">
           ?
         </div>
         <div>
           <h3 id="active-call-name" class="text-2xl font-extrabold text-white">Target</h3>
-          <p id="active-call-number" class="font-mono text-lg text-emerald-300 tracking-widest mt-1">0000</p>
+          <p id="active-call-number" class="font-mono text-lg text-lime-300 tracking-widest mt-1">0000</p>
         </div>
       </div>
 
@@ -845,7 +997,7 @@
     <!-- CONTACT ADD / EDIT MODAL                                            -->
     <!-- =================================================================== -->
     <div id="contact-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm items-center justify-center p-4">
-      <div class="w-full max-w-md bg-[#131b29] border border-slate-700 rounded-3xl p-6 shadow-2xl space-y-4">
+      <div class="w-full max-w-md glass-card rounded-3xl p-6 space-y-4">
         <div class="flex items-center justify-between">
           <h4 id="contact-modal-title" class="font-extrabold text-lg text-white">Add Contact</h4>
           <button type="button" onclick="closeContactModal()" class="text-slate-400 hover:text-white text-lg">
@@ -858,12 +1010,12 @@
           <div class="space-y-1">
             <label for="contact-name-input" class="block text-xs font-semibold text-slate-400">Name</label>
             <input id="contact-name-input" type="text" required placeholder="Jordan Lee"
-              class="w-full px-4 py-2.5 rounded-2xl bg-slate-900 border border-slate-700 focus:border-emerald-500 focus:outline-none text-sm text-white" />
+              class="w-full px-4 py-2.5 rounded-2xl bg-slate-950/70 border border-slate-700 focus:border-emerald-500 focus:outline-none text-sm text-white" />
           </div>
           <div class="space-y-1">
             <label for="contact-number-input" class="block text-xs font-semibold text-slate-400">4-Digit Phone Number</label>
             <input id="contact-number-input" type="text" inputmode="numeric" maxlength="4" required placeholder="1234"
-              class="w-full px-4 py-2.5 rounded-2xl bg-slate-900 border border-slate-700 focus:border-emerald-500 focus:outline-none font-mono text-base tracking-widest text-white" />
+              class="w-full px-4 py-2.5 rounded-2xl bg-slate-950/70 border border-slate-700 focus:border-emerald-500 focus:outline-none font-mono text-base tracking-widest text-white" />
           </div>
           <div class="flex justify-end gap-2 pt-2">
             <button type="button" onclick="closeContactModal()"
@@ -880,10 +1032,92 @@
     </div>
 
     <!-- =================================================================== -->
+    <!-- ADMIN MODAL: CHANGE PHONE NUMBER                                    -->
+    <!-- =================================================================== -->
+    <div id="admin-number-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm items-center justify-center p-4">
+      <div class="w-full max-w-md glass-card rounded-3xl p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <h4 class="font-extrabold text-lg text-white">Change Phone Number</h4>
+          <button type="button" onclick="closeAdminNumberModal()" class="text-slate-400 hover:text-white text-lg">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <p id="admin-number-target-label" class="text-xs text-slate-400">Updating number for user</p>
+        <form onsubmit="saveAdminPhoneNumber(event)" class="space-y-3.5">
+          <input id="admin-number-uid" type="hidden" />
+          <div class="space-y-1">
+            <label for="admin-new-number-input" class="block text-xs font-semibold text-slate-400">New 4-Digit Wi-Fi Number</label>
+            <input id="admin-new-number-input" type="text" inputmode="numeric" maxlength="4" required placeholder="5678"
+              class="w-full px-4 py-2.5 rounded-2xl bg-slate-950/70 border border-slate-700 focus:border-emerald-500 focus:outline-none font-mono text-xl tracking-[0.25em] text-lime-300" />
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeAdminNumberModal()"
+              class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300">Cancel</button>
+            <button type="submit"
+              class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-xs font-extrabold text-slate-950">Update Number</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- ADMIN MODAL: CHANGE PASSWORD                                        -->
+    <!-- =================================================================== -->
+    <div id="admin-password-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm items-center justify-center p-4">
+      <div class="w-full max-w-md glass-card rounded-3xl p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <h4 class="font-extrabold text-lg text-white">Change User Password</h4>
+          <button type="button" onclick="closeAdminPasswordModal()" class="text-slate-400 hover:text-white text-lg">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <p id="admin-password-target-label" class="text-xs text-slate-400">Setting new password for user</p>
+        <form onsubmit="saveAdminPassword(event)" class="space-y-3.5">
+          <input id="admin-password-uid" type="hidden" />
+          <div class="space-y-1">
+            <label for="admin-new-password-input" class="block text-xs font-semibold text-slate-400">New Password (min 6 chars)</label>
+            <input id="admin-new-password-input" type="text" required minlength="6" placeholder="newpassword123"
+              class="w-full px-4 py-2.5 rounded-2xl bg-slate-950/70 border border-slate-700 focus:border-emerald-500 focus:outline-none text-sm text-white font-mono" />
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeAdminPasswordModal()"
+              class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300">Cancel</button>
+            <button type="submit"
+              class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-xs font-extrabold text-slate-950">Save Password</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- ADMIN MODAL: INSPECT USER CALL HISTORY                              -->
+    <!-- =================================================================== -->
+    <div id="admin-history-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm items-center justify-center p-4">
+      <div class="w-full max-w-lg glass-card rounded-3xl p-6 space-y-4 max-h-[85vh] flex flex-col">
+        <div class="flex items-center justify-between shrink-0">
+          <div>
+            <h4 class="font-extrabold text-lg text-white">User Call History</h4>
+            <p id="admin-history-target-label" class="text-xs text-emerald-400 font-mono mt-0.5">@username • ----</p>
+          </div>
+          <button type="button" onclick="closeAdminHistoryModal()" class="text-slate-400 hover:text-white text-lg">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div id="admin-history-list" class="space-y-2.5 overflow-y-auto pr-1 flex-1">
+          <!-- Populated dynamically -->
+        </div>
+        <div class="flex justify-end pt-2 shrink-0">
+          <button type="button" onclick="closeAdminHistoryModal()"
+            class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
     <!-- DELETE ACCOUNT CONFIRMATION MODAL                                   -->
     <!-- =================================================================== -->
     <div id="delete-account-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm items-center justify-center p-4">
-      <div class="w-full max-w-md bg-[#131b29] border border-rose-500/30 rounded-3xl p-6 shadow-2xl space-y-4">
+      <div class="w-full max-w-md glass-card border-rose-500/30 rounded-3xl p-6 space-y-4">
         <div class="flex items-center gap-3 text-rose-400">
           <div class="w-10 h-10 rounded-2xl bg-rose-500/15 flex items-center justify-center">
             <i class="fa-solid fa-triangle-exclamation"></i>
@@ -909,7 +1143,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- APPLICATION LOGIC (Firebase callandroid-a0dd4 + WebRTC + Web Audio)   -->
+  <!-- APPLICATION LOGIC (Firebase callandroid-a0dd4 + WebRTC + Admin)       -->
   <!-- ===================================================================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
@@ -980,6 +1214,33 @@
     let forceSignInPageOnLoad = true;
     let userExplicitlySignedOut = false;
 
+    const ADMIN_UID = 'admin_system_root';
+    const ADMIN_USERNAME = 'admin';
+    const ADMIN_DEFAULT_PASS = 'admin123';
+    const ADMIN_NUMBER = '9999';
+
+    function normalizeUsername(u) {
+      return String(u || '').trim().toLowerCase().replace(/[^a-z0-9._-]/g, '');
+    }
+
+    function usernameToEmail(username) {
+      return `${normalizeUsername(username)}@callandroid.local`;
+    }
+
+    function getOrCreateDeviceId() {
+      const k = 'callandroid_device_person_id';
+      try {
+        let id = window.localStorage.getItem(k);
+        if (!id) {
+          id = 'dev_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now().toString(36);
+          window.localStorage.setItem(k, id);
+        }
+        return id;
+      } catch (e) {
+        return 'dev_session_local';
+      }
+    }
+
     function detectAndApplyDeviceMode() {
       const w = window.innerWidth;
       const isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
@@ -997,23 +1258,32 @@
     detectAndApplyDeviceMode();
     window.addEventListener('resize', detectAndApplyDeviceMode);
 
+    // -----------------------------------------------------------------------
+    // LOCAL FALLBACK STORE + GLOBAL REGISTRY (Users & Pending Approvals)
+    // -----------------------------------------------------------------------
     const memoryStore = new Map();
 
-    function readLocalFallback(uid, key, defaultVal) {
-      const k = `callandroid_${uid || 'anon'}_${key}`;
+    function readRawStorage(key, defaultVal) {
       try {
-        const raw = window.localStorage.getItem(k);
+        const raw = window.localStorage.getItem(key);
         if (raw !== null) return JSON.parse(raw);
       } catch (e) {}
-      return memoryStore.has(k) ? memoryStore.get(k) : defaultVal;
+      return memoryStore.has(key) ? memoryStore.get(key) : defaultVal;
+    }
+
+    function writeRawStorage(key, val) {
+      memoryStore.set(key, val);
+      try {
+        window.localStorage.setItem(key, JSON.stringify(val));
+      } catch (e) {}
+    }
+
+    function readLocalFallback(uid, key, defaultVal) {
+      return readRawStorage(`callandroid_${uid || 'anon'}_${key}`, defaultVal);
     }
 
     function writeLocalFallback(uid, key, val) {
-      const k = `callandroid_${uid || 'anon'}_${key}`;
-      memoryStore.set(k, val);
-      try {
-        window.localStorage.setItem(k, JSON.stringify(val));
-      } catch (e) {}
+      writeRawStorage(`callandroid_${uid || 'anon'}_${key}`, val);
     }
 
     function clearLocalFallback(uid) {
@@ -1030,6 +1300,59 @@
         keysToRemove.forEach(k => window.localStorage.removeItem(k));
       } catch (e) {}
     }
+
+    const REGISTRY_KEY = 'callandroid_global_users_registry';
+    const PENDING_KEY = 'callandroid_pending_approvals';
+
+    function loadLocalUsersRegistry() {
+      const list = readRawStorage(REGISTRY_KEY, []);
+      const hasAdmin = list.some(u => u.username === ADMIN_USERNAME || u.uid === ADMIN_UID);
+      if (!hasAdmin) {
+        list.unshift({
+          uid: ADMIN_UID,
+          displayName: 'System Admin',
+          username: ADMIN_USERNAME,
+          email: usernameToEmail(ADMIN_USERNAME),
+          password: ADMIN_DEFAULT_PASS,
+          phoneNumber: ADMIN_NUMBER,
+          role: 'admin',
+          banned: false,
+          deviceId: 'system_admin',
+          createdAt: Date.now(),
+          activeRingtoneId: 'default-pixel',
+          customRingtones: []
+        });
+        writeRawStorage(REGISTRY_KEY, list);
+      }
+      return list;
+    }
+
+    function saveLocalUsersRegistry(list) {
+      writeRawStorage(REGISTRY_KEY, list);
+    }
+
+    function upsertLocalUser(userObj) {
+      const list = loadLocalUsersRegistry();
+      const idx = list.findIndex(u => u.uid === userObj.uid || normalizeUsername(u.username) === normalizeUsername(userObj.username));
+      if (idx >= 0) {
+        list[idx] = { ...list[idx], ...userObj };
+      } else {
+        list.push(userObj);
+      }
+      saveLocalUsersRegistry(list);
+      return list;
+    }
+
+    function loadLocalPendingApprovals() {
+      return readRawStorage(PENDING_KEY, []);
+    }
+
+    function saveLocalPendingApprovals(list) {
+      writeRawStorage(PENDING_KEY, list);
+    }
+
+    // Ensure admin account exists in local registry immediately
+    loadLocalUsersRegistry();
 
     const DEFAULT_RINGTONES = [
       { id: 'default-pixel', name: 'Android Breeze (Default)', type: 'synth', notes: [523.25, 659.25, 783.99, 1046.5, 783.99, 659.25, 587.33, 783.99], wave: 'triangle' },
@@ -1073,6 +1396,10 @@
       unsubCalls: null,
       unsubActiveCallDoc: null,
       unsubIceCandidates: null,
+      unsubAdminUsers: null,
+      unsubAdminPending: null,
+      adminUsers: [],
+      adminPending: [],
       autoNotifPrompted: false
     };
 
@@ -1098,8 +1425,26 @@
       toastTimeout = setTimeout(() => {
         banner.classList.add('hidden');
         banner.classList.remove('flex');
-      }, 3200);
+      }, 3400);
     };
+
+    function showAuthNotice(message, tone = 'amber') {
+      const box = document.getElementById('auth-notice-box');
+      if (!box) return;
+      if (!message) {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+        return;
+      }
+      const styles = {
+        amber: 'bg-amber-500/15 border-amber-500/35 text-amber-200',
+        rose: 'bg-rose-500/15 border-rose-500/35 text-rose-200',
+        emerald: 'bg-emerald-500/15 border-emerald-500/35 text-emerald-200'
+      };
+      box.className = `mb-4 p-3.5 rounded-2xl border text-xs leading-relaxed ${styles[tone] || styles.amber}`;
+      box.innerHTML = escapeHtml(message);
+      box.classList.remove('hidden');
+    }
 
     // -----------------------------------------------------------------------
     // INSTALLED APP NOTIFICATION PERMISSIONS
@@ -1149,48 +1494,36 @@
     function sendLocalAppNotification(title, body) {
       if (!('Notification' in window) || Notification.permission !== 'granted') return;
       try {
-        new Notification(title, { body, icon: undefined });
+        new Notification(title, { body });
       } catch (e) {}
     }
 
     window.requestInstalledAppNotifications = async function(showFeedback = true) {
       updateNotificationPermissionUI();
-
       if (!('Notification' in window)) {
         if (showFeedback) showToast('Notifications are not supported in this browser', 'error');
         return 'unsupported';
       }
-
       if (Notification.permission === 'granted') {
-        updateNotificationPermissionUI();
         if (showFeedback) {
           sendLocalAppNotification('CallAndroid', 'Notifications are active for this installed app.');
           showToast('Notifications are already enabled', 'success');
         }
         return 'granted';
       }
-
       if (Notification.permission === 'denied') {
-        updateNotificationPermissionUI();
-        if (showFeedback) {
-          showToast('Notifications are blocked. Enable them in browser or device settings.', 'error');
-        }
+        if (showFeedback) showToast('Notifications are blocked in browser/device settings.', 'error');
         return 'denied';
       }
-
       try {
         const result = await Notification.requestPermission();
         updateNotificationPermissionUI();
         if (result === 'granted') {
-          sendLocalAppNotification('CallAndroid', 'App notifications enabled! You will be alerted for calls.');
+          sendLocalAppNotification('CallAndroid', 'App notifications enabled!');
           if (showFeedback) showToast('Notification permission granted', 'success');
-        } else if (result === 'denied') {
-          if (showFeedback) showToast('Notification permission denied', 'info');
         }
         return result;
       } catch (err) {
-        updateNotificationPermissionUI();
-        if (showFeedback) showToast('Could not request notification permission', 'error');
         return 'default';
       }
     };
@@ -1213,13 +1546,6 @@
       if (dashView) dashView.classList.remove('hidden');
       if (window.lucide) lucide.createIcons();
       updateNotificationPermissionUI();
-
-      if (isInstalledStandaloneApp() && 'Notification' in window && Notification.permission === 'default' && !state.autoNotifPrompted) {
-        state.autoNotifPrompted = true;
-        setTimeout(() => {
-          requestInstalledAppNotifications(false);
-        }, 400);
-      }
     }
 
     // Ensure initial load always renders the Sign In page
@@ -1240,20 +1566,24 @@
       const isLive = firestoreStatus.mode === 'live' && firestoreStatus.available;
       const isProbing = firestoreStatus.mode === 'probing';
 
-      const headerDot = document.getElementById('header-db-dot');
-      const headerLabel = document.getElementById('header-db-label');
-      if (headerDot && headerLabel) {
+      const applyDotLabel = (dotId, labelId) => {
+        const dot = document.getElementById(dotId);
+        const label = document.getElementById(labelId);
+        if (!dot || !label) return;
         if (isProbing) {
-          headerDot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0';
-          headerLabel.textContent = 'Checking DB';
+          dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0';
+          label.textContent = 'Checking DB';
         } else if (isLive) {
-          headerDot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
-          headerLabel.textContent = 'Firestore Live';
+          dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
+          label.textContent = 'Firestore Live';
         } else {
-          headerDot.className = 'w-2 h-2 rounded-full bg-sky-400 shrink-0';
-          headerLabel.textContent = 'DB Fallback';
+          dot.className = 'w-2 h-2 rounded-full bg-sky-400 shrink-0';
+          label.textContent = 'DB Fallback';
         }
-      }
+      };
+
+      applyDotLabel('header-db-dot', 'header-db-label');
+      applyDotLabel('topbar-db-dot', 'topbar-db-label');
 
       const badge = document.getElementById('settings-db-badge');
       const detail = document.getElementById('settings-db-detail');
@@ -1281,7 +1611,7 @@
           badge.textContent = 'Fallback Active';
           modeText.className = 'text-sky-300';
           modeText.textContent = 'LOCAL / SIMULATED FALLBACK';
-          detail.textContent = `Fallback active (${firestoreStatus.reason}). Calls, contacts, history & ringtones remain usable.`;
+          detail.textContent = `Fallback active (${firestoreStatus.reason}). All features, approvals, and Admin controls remain usable.`;
           if (iconWrap) iconWrap.className = 'w-10 h-10 rounded-2xl bg-sky-500/15 text-sky-400 border border-sky-500/30 flex items-center justify-center shrink-0';
         }
       }
@@ -1320,9 +1650,7 @@
     }
 
     async function safeGetDoc(refDoc, timeoutMs = 4000) {
-      if (!firestoreStatus.available && firestoreStatus.mode === 'fallback') {
-        throw new Error('Firestore fallback active');
-      }
+      if (!firestoreStatus.available && firestoreStatus.mode === 'fallback') throw new Error('Firestore fallback active');
       try {
         const snap = await withFirestoreTimeout(getDoc(refDoc), timeoutMs, 'getDoc');
         markFirestoreLive();
@@ -1334,9 +1662,7 @@
     }
 
     async function safeGetDocs(refCol, timeoutMs = 4000) {
-      if (!firestoreStatus.available && firestoreStatus.mode === 'fallback') {
-        throw new Error('Firestore fallback active');
-      }
+      if (!firestoreStatus.available && firestoreStatus.mode === 'fallback') throw new Error('Firestore fallback active');
       try {
         const snap = await withFirestoreTimeout(getDocs(refCol), timeoutMs, 'getDocs');
         markFirestoreLive();
@@ -1348,9 +1674,7 @@
     }
 
     async function safeSetDoc(refDoc, data, options, timeoutMs = 4000) {
-      if (!firestoreStatus.available && firestoreStatus.mode === 'fallback') {
-        throw new Error('Firestore fallback active');
-      }
+      if (!firestoreStatus.available && firestoreStatus.mode === 'fallback') throw new Error('Firestore fallback active');
       try {
         const res = await withFirestoreTimeout(
           options !== undefined ? setDoc(refDoc, data, options) : setDoc(refDoc, data),
@@ -1366,9 +1690,7 @@
     }
 
     async function safeUpdateDoc(refDoc, data, timeoutMs = 4000) {
-      if (!firestoreStatus.available && firestoreStatus.mode === 'fallback') {
-        throw new Error('Firestore fallback active');
-      }
+      if (!firestoreStatus.available && firestoreStatus.mode === 'fallback') throw new Error('Firestore fallback active');
       try {
         const res = await withFirestoreTimeout(updateDoc(refDoc, data), timeoutMs, 'updateDoc');
         markFirestoreLive();
@@ -1380,9 +1702,7 @@
     }
 
     async function safeDeleteDoc(refDoc, timeoutMs = 4000) {
-      if (!firestoreStatus.available && firestoreStatus.mode === 'fallback') {
-        throw new Error('Firestore fallback active');
-      }
+      if (!firestoreStatus.available && firestoreStatus.mode === 'fallback') throw new Error('Firestore fallback active');
       try {
         const res = await withFirestoreTimeout(deleteDoc(refDoc), timeoutMs, 'deleteDoc');
         markFirestoreLive();
@@ -1394,9 +1714,7 @@
     }
 
     async function safeAddDoc(refCol, data, timeoutMs = 4000) {
-      if (!firestoreStatus.available && firestoreStatus.mode === 'fallback') {
-        throw new Error('Firestore fallback active');
-      }
+      if (!firestoreStatus.available && firestoreStatus.mode === 'fallback') throw new Error('Firestore fallback active');
       try {
         const res = await withFirestoreTimeout(addDoc(refCol, data), timeoutMs, 'addDoc');
         markFirestoreLive();
@@ -1409,7 +1727,6 @@
 
     window.runFirestoreFallbackCheck = async function(userInitiated = false) {
       if (firestoreStatus.inFlight) return firestoreStatus.inFlight;
-
       const btn = document.getElementById('check-firestore-btn');
       if (btn) btn.disabled = true;
 
@@ -1425,21 +1742,7 @@
             if (userInitiated) showToast('Offline — Firestore fallback active', 'info');
             return false;
           }
-
           await withFirestoreTimeout(getDoc(doc(db, 'numbers', '0000')), 4000, 'Probe read');
-
-          if (auth.currentUser?.uid) {
-            const uRef = doc(db, 'users', auth.currentUser.uid);
-            await withFirestoreTimeout(getDoc(uRef), 4000, 'User read');
-            try {
-              await withFirestoreTimeout(setDoc(uRef, { lastDbCheckAt: Date.now() }, { merge: true }), 4000, 'User write');
-            } catch (writeErr) {
-              markFirestoreFallback(writeErr?.code || writeErr?.message || 'Write restricted');
-              if (userInitiated) showToast('Firestore read OK, write fallback active', 'info');
-              return false;
-            }
-          }
-
           markFirestoreLive();
           if (userInitiated) showToast('Firestore DB check passed: Live Firestore active', 'success');
           return true;
@@ -1461,10 +1764,20 @@
     runFirestoreFallbackCheck(false);
 
     // -----------------------------------------------------------------------
-    // AUTHENTICATION & 4-DIGIT NUMBER ASSIGNMENT (ALWAYS STARTS ON SIGN IN)
+    // USERNAME AUTH, 2-ACCOUNT LIMIT PER PERSON & ADMIN LOGIN
     // -----------------------------------------------------------------------
+    window.fillAdminDemo = function() {
+      switchAuthMode('signin');
+      const u = document.getElementById('auth-username');
+      const p = document.getElementById('auth-password');
+      if (u) u.value = ADMIN_USERNAME;
+      if (p) p.value = ADMIN_DEFAULT_PASS;
+      showToast('Filled Admin credentials', 'info');
+    };
+
     window.switchAuthMode = function(mode) {
       state.authMode = mode;
+      showAuthNotice('');
       const signInBtn = document.getElementById('auth-tab-signin');
       const signUpBtn = document.getElementById('auth-tab-signup');
       const nameField = document.getElementById('signup-name-field');
@@ -1478,14 +1791,14 @@
         if (nameField) nameField.classList.remove('hidden');
         if (submitBtn) submitBtn.innerHTML = '<span>Create Account & Get 4-Digit ID</span><i data-lucide="user-plus" class="w-4 h-4"></i>';
         if (heading) heading.textContent = 'Create your account';
-        if (subheading) subheading.textContent = 'Get a unique 4-digit Wi-Fi phone number for CallAndroid.';
+        if (subheading) subheading.textContent = 'Enter your name, username, and password to claim a 4-digit line.';
       } else {
         if (signInBtn) signInBtn.className = 'py-2.5 px-4 rounded-xl text-sm font-bold transition-all bg-emerald-500 text-slate-950 shadow-xs';
         if (signUpBtn) signUpBtn.className = 'py-2.5 px-4 rounded-xl text-sm font-bold transition-all text-slate-400 hover:text-white';
         if (nameField) nameField.classList.add('hidden');
-        if (submitBtn) submitBtn.innerHTML = '<span>Sign In with Email</span><i data-lucide="arrow-right" class="w-4 h-4"></i>';
+        if (submitBtn) submitBtn.innerHTML = '<span>Sign In</span><i data-lucide="arrow-right" class="w-4 h-4"></i>';
         if (heading) heading.textContent = 'Welcome back';
-        if (subheading) subheading.textContent = 'Sign in with your email to open your Wi-Fi dialer and contacts.';
+        if (subheading) subheading.textContent = 'Sign in with your username and password to open CallAndroid.';
       }
       if (window.lucide) lucide.createIcons();
     };
@@ -1496,35 +1809,76 @@
         hash = ((hash << 5) - hash) + uid.charCodeAt(i);
         hash |= 0;
       }
-      const n = (Math.abs(hash) % 9998) + 1;
-      return String(n).padStart(4, '0');
+      const n = (Math.abs(hash) % 9997) + 1;
+      const code = String(n).padStart(4, '0');
+      return code === ADMIN_NUMBER ? '9998' : code;
     }
 
     async function generateUnique4DigitNumber(fallbackUid = '') {
-      const taken = new Set(['0000']);
+      const taken = new Set(['0000', ADMIN_NUMBER]);
+      loadLocalUsersRegistry().forEach(u => { if (u.phoneNumber) taken.add(u.phoneNumber); });
       try {
         const snap = await safeGetDocs(collection(db, 'numbers'));
         snap.forEach(d => taken.add(d.id));
-      } catch (e) {
-        return deterministicNumberForUid(fallbackUid);
-      }
+      } catch (e) {}
 
       for (let i = 0; i < 400; i++) {
-        const code = String(Math.floor(1 + Math.random() * 9999)).padStart(4, '0');
+        const code = String(Math.floor(1 + Math.random() * 9998)).padStart(4, '0');
         if (!taken.has(code)) return code;
       }
       return deterministicNumberForUid(fallbackUid);
     }
 
+    async function fetchAllKnownUsers() {
+      const map = new Map();
+      loadLocalUsersRegistry().forEach(u => map.set(normalizeUsername(u.username), u));
+
+      if (firestoreStatus.available) {
+        try {
+          const snap = await safeGetDocs(collection(db, 'users'));
+          snap.forEach(d => {
+            const data = d.data();
+            const un = normalizeUsername(data.username || (data.email ? data.email.split('@')[0] : d.id));
+            if (un) {
+              const prev = map.get(un) || {};
+              map.set(un, { ...prev, ...data, uid: d.id, username: un });
+            }
+          });
+        } catch (e) {}
+      }
+      return Array.from(map.values());
+    }
+
+    async function fetchAllPendingApprovals() {
+      const map = new Map();
+      loadLocalPendingApprovals().forEach(p => map.set(p.id, p));
+
+      if (firestoreStatus.available) {
+        try {
+          const snap = await safeGetDocs(collection(db, 'pendingApprovals'));
+          snap.forEach(d => map.set(d.id, { id: d.id, ...d.data() }));
+        } catch (e) {}
+      }
+      return Array.from(map.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    }
+
     window.handleAuthSubmit = async function(event) {
       event.preventDefault();
-      const email = (document.getElementById('auth-email')?.value || '').trim();
+      showAuthNotice('');
+
+      const rawUsername = (document.getElementById('auth-username')?.value || '').trim();
+      const username = normalizeUsername(rawUsername);
       const password = document.getElementById('auth-password')?.value || '';
       const displayNameInput = (document.getElementById('auth-name')?.value || '').trim();
       const submitBtn = document.getElementById('auth-submit-btn');
 
-      if (!email || !password) {
-        showToast('Enter both email and password', 'error');
+      if (!username || !password) {
+        showToast('Enter both username and password', 'error');
+        return;
+      }
+
+      if (password.length < 6) {
+        showToast('Password must be at least 6 characters', 'error');
         return;
       }
 
@@ -1537,57 +1891,204 @@
       }
 
       try {
-        if (state.authMode === 'signup') {
-          const cred = await createUserWithEmailAndPassword(auth, email, password);
-          const displayName = displayNameInput || email.split('@')[0];
-          try { await updateProfile(cred.user, { displayName }); } catch (e) {}
-
-          const phoneNumber = await generateUnique4DigitNumber(cred.user.uid);
-          const profileObj = {
-            uid: cred.user.uid,
-            email,
-            displayName,
-            phoneNumber,
-            activeRingtoneId: 'default-pixel',
-            customRingtones: []
+        // 1. BUILT-IN PROTECTED ADMIN LOGIN
+        if (state.authMode === 'signin' && username === ADMIN_USERNAME) {
+          const reg = loadLocalUsersRegistry();
+          const adminRec = reg.find(u => u.username === ADMIN_USERNAME) || {
+            uid: ADMIN_UID,
+            displayName: 'System Admin',
+            username: ADMIN_USERNAME,
+            email: usernameToEmail(ADMIN_USERNAME),
+            password: ADMIN_DEFAULT_PASS,
+            phoneNumber: ADMIN_NUMBER,
+            role: 'admin',
+            banned: false
           };
-          writeLocalFallback(cred.user.uid, 'profile', profileObj);
-          onUserAuthenticated(profileObj);
-          runFirestoreFallbackCheck(false);
-          showToast(`Assigned 4-digit number: ${phoneNumber}`, 'success');
 
-          try {
-            await safeSetDoc(doc(db, 'numbers', phoneNumber), {
-              uid: cred.user.uid,
-              email,
-              displayName,
-              phoneNumber,
-              createdAt: serverTimestamp()
-            });
-            await safeSetDoc(doc(db, 'users', cred.user.uid), {
-              ...profileObj,
-              createdAt: serverTimestamp()
-            });
-          } catch (fsErr) {}
-        } else {
-          const cred = await signInWithEmailAndPassword(auth, email, password);
-          const cached = readLocalFallback(cred.user.uid, 'profile', null);
-          const displayName = cached?.displayName || cred.user.displayName || email.split('@')[0];
-          const phoneNumber = cached?.phoneNumber || deterministicNumberForUid(cred.user.uid);
+          if (password !== (adminRec.password || ADMIN_DEFAULT_PASS)) {
+            showToast('Invalid Admin password', 'error');
+            showAuthNotice('Incorrect password for the Admin account.', 'rose');
+            return;
+          }
 
-          onUserAuthenticated({
-            uid: cred.user.uid,
-            email: cred.user.email || email,
-            displayName,
-            phoneNumber,
-            activeRingtoneId: cached?.activeRingtoneId || 'default-pixel',
-            customRingtones: cached?.customRingtones || []
-          });
-          runFirestoreFallbackCheck(false);
-          showToast('Signed in to CallAndroid', 'success');
+          onUserAuthenticated({ ...adminRec, role: 'admin', banned: false });
+          showToast('Signed in as System Admin', 'success');
+          return;
         }
+
+        const allUsers = await fetchAllKnownUsers();
+        const pendingList = await fetchAllPendingApprovals();
+
+        // 2. CREATE ACCOUNT FLOW
+        if (state.authMode === 'signup') {
+          if (username === ADMIN_USERNAME) {
+            showToast('Username "admin" is reserved', 'error');
+            return;
+          }
+          if (!displayNameInput) {
+            showToast('Please enter your Full Name', 'error');
+            return;
+          }
+
+          const existingUser = allUsers.find(u => normalizeUsername(u.username) === username);
+          if (existingUser) {
+            showToast('That username is already taken', 'error');
+            return;
+          }
+
+          const normName = displayNameInput.toLowerCase();
+          const deviceId = getOrCreateDeviceId();
+
+          // Check 2-account limit per person (by normalized Full Name OR deviceId)
+          const accountsForPerson = allUsers.filter(u =>
+            u.role !== 'admin' && (
+              (u.displayName && u.displayName.trim().toLowerCase() === normName) ||
+              (u.deviceId && u.deviceId === deviceId)
+            )
+          );
+
+          if (accountsForPerson.length >= 2) {
+            // Queue into Pending Admin Approvals
+            const reqId = 'req_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+            const reqObj = {
+              id: reqId,
+              displayName: displayNameInput,
+              username,
+              password,
+              deviceId,
+              status: 'pending',
+              existingCount: accountsForPerson.length,
+              createdAt: Date.now()
+            };
+
+            const nextPending = [reqObj, ...pendingList.filter(p => normalizeUsername(p.username) !== username)];
+            saveLocalPendingApprovals(nextPending);
+
+            if (firestoreStatus.available) {
+              try {
+                await safeSetDoc(doc(db, 'pendingApprovals', reqId), reqObj);
+              } catch (e) {}
+            }
+
+            showAuthNotice(
+              `Account limit reached (you already have ${accountsForPerson.length} accounts). Your request for "@${username}" has been sent to the Admin Panel for approval.`,
+              'amber'
+            );
+            showToast('Sent to Admin for approval', 'info');
+            return;
+          }
+
+          // Under the limit: create account immediately
+          const email = usernameToEmail(username);
+          let uid = 'user_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+
+          if (firestoreStatus.available) {
+            try {
+              const cred = await createUserWithEmailAndPassword(auth, email, password);
+              uid = cred.user.uid;
+              try { await updateProfile(cred.user, { displayName: displayNameInput }); } catch (e) {}
+            } catch (fbErr) {
+              // Fallback to local account creation if Firebase Auth blocks synthetic email or is offline
+            }
+          }
+
+          const phoneNumber = await generateUnique4DigitNumber(uid);
+          const profileObj = {
+            uid,
+            username,
+            email,
+            password,
+            displayName: displayNameInput,
+            phoneNumber,
+            role: 'user',
+            banned: false,
+            deviceId,
+            activeRingtoneId: 'default-pixel',
+            customRingtones: [],
+            createdAt: Date.now()
+          };
+
+          upsertLocalUser(profileObj);
+          writeLocalFallback(uid, 'profile', profileObj);
+
+          if (firestoreStatus.available) {
+            try {
+              await safeSetDoc(doc(db, 'numbers', phoneNumber), {
+                uid,
+                username,
+                email,
+                displayName: displayNameInput,
+                phoneNumber,
+                createdAt: serverTimestamp()
+              });
+              await safeSetDoc(doc(db, 'users', uid), profileObj);
+            } catch (e) {}
+          }
+
+          onUserAuthenticated(profileObj);
+          showToast(`Account created! Your 4-digit ID: ${phoneNumber}`, 'success');
+          return;
+        }
+
+        // 3. SIGN IN FLOW (Regular Users)
+        const pendingMatch = pendingList.find(p => normalizeUsername(p.username) === username);
+        if (pendingMatch && pendingMatch.status === 'pending') {
+          showAuthNotice(`Your account "@${username}" is waiting for Admin approval because you exceeded the 2-account limit.`, 'amber');
+          showToast('Waiting for Admin approval', 'info');
+          return;
+        }
+        if (pendingMatch && pendingMatch.status === 'declined') {
+          showAuthNotice(`Your extra account request for "@${username}" was declined by the Admin.`, 'rose');
+          showToast('Account request declined', 'error');
+          return;
+        }
+
+        const matchedUser = allUsers.find(u => normalizeUsername(u.username) === username);
+        if (matchedUser) {
+          if (matchedUser.banned) {
+            showAuthNotice('Your account has been banned by an administrator.', 'rose');
+            showToast('Account banned by Admin', 'error');
+            return;
+          }
+          if (matchedUser.password && matchedUser.password !== password) {
+            showToast('Incorrect password', 'error');
+            showAuthNotice('The password you entered is incorrect.', 'rose');
+            return;
+          }
+
+          // Also attempt Firebase Auth sign-in silently when available
+          if (firestoreStatus.available) {
+            try {
+              await signInWithEmailAndPassword(auth, usernameToEmail(username), password);
+            } catch (e) {}
+          }
+
+          writeLocalFallback(matchedUser.uid, 'profile', matchedUser);
+          onUserAuthenticated(matchedUser);
+          showToast(`Welcome back, ${matchedUser.displayName}`, 'success');
+          return;
+        }
+
+        // Try Firebase Auth directly as fallback
+        const email = usernameToEmail(username);
+        const cred = await signInWithEmailAndPassword(auth, email, password);
+        const profileObj = {
+          uid: cred.user.uid,
+          username,
+          email,
+          password,
+          displayName: cred.user.displayName || username,
+          phoneNumber: deterministicNumberForUid(cred.user.uid),
+          role: 'user',
+          banned: false,
+          activeRingtoneId: 'default-pixel',
+          customRingtones: []
+        };
+        upsertLocalUser(profileObj);
+        onUserAuthenticated(profileObj);
+        showToast('Signed in to CallAndroid', 'success');
       } catch (err) {
-        showToast(err?.message || 'Authentication error', 'error');
+        showToast(err?.message || 'Invalid username or password', 'error');
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
@@ -1597,85 +2098,31 @@
     };
 
     onAuthStateChanged(auth, async (user) => {
-      // Requirement: Always start on the Sign In page when loading or refreshing the site
       if (forceSignInPageOnLoad || userExplicitlySignedOut) {
         showAuthScreen();
         return;
       }
-
-      if (!user) {
-        showAuthScreen();
-        return;
-      }
-
-      const cached = readLocalFallback(user.uid, 'profile', null);
-      let displayName = cached?.displayName || user.displayName || (user.email ? user.email.split('@')[0] : 'User');
-      let phoneNumber = cached?.phoneNumber || deterministicNumberForUid(user.uid);
-      let activeRingtoneId = cached?.activeRingtoneId || 'default-pixel';
-      let customRingtones = Array.isArray(cached?.customRingtones) ? cached.customRingtones : [];
-
-      onUserAuthenticated({
-        uid: user.uid,
-        email: user.email || '',
-        displayName,
-        phoneNumber,
-        activeRingtoneId,
-        customRingtones
-      });
-
-      const live = await runFirestoreFallbackCheck(false);
-      if (!live) return;
-
-      try {
-        const uRef = doc(db, 'users', user.uid);
-        const uSnap = await safeGetDoc(uRef);
-        if (uSnap.exists()) {
-          const d = uSnap.data();
-          phoneNumber = d.phoneNumber || phoneNumber;
-          displayName = d.displayName || displayName;
-          activeRingtoneId = d.activeRingtoneId || activeRingtoneId;
-          customRingtones = Array.isArray(d.customRingtones) ? d.customRingtones : customRingtones;
-        } else {
-          phoneNumber = await generateUnique4DigitNumber(user.uid);
-          await safeSetDoc(doc(db, 'numbers', phoneNumber), {
-            uid: user.uid,
-            email: user.email || '',
-            displayName,
-            phoneNumber,
-            createdAt: serverTimestamp()
-          });
-          await safeSetDoc(uRef, {
-            uid: user.uid,
-            email: user.email || '',
-            displayName,
-            phoneNumber,
-            activeRingtoneId,
-            customRingtones
-          });
-        }
-
-        const synced = {
-          uid: user.uid,
-          email: user.email || '',
-          displayName,
-          phoneNumber,
-          activeRingtoneId,
-          customRingtones
-        };
-        writeLocalFallback(user.uid, 'profile', synced);
-        onUserAuthenticated(synced);
-      } catch (e) {
-        markFirestoreFallback(e?.code || e?.message || 'Sync error');
-      }
+      if (!user) return;
     });
 
     function onUserAuthenticated(userObj) {
-      state.currentUser = userObj;
+      if (userObj.banned && userObj.role !== 'admin') {
+        showAuthScreen();
+        showAuthNotice('Your account has been banned by an administrator.', 'rose');
+        showToast('Your account has been banned', 'error');
+        return;
+      }
+
+      const isAdmin = userObj.role === 'admin' || userObj.uid === ADMIN_UID;
+      state.currentUser = { ...userObj, role: isAdmin ? 'admin' : 'user' };
       state.activeRingtoneId = userObj.activeRingtoneId || 'default-pixel';
       state.customRingtones = Array.isArray(userObj.customRingtones) ? userObj.customRingtones : [];
 
       showDashboardScreen();
-      switchDashboardTab(state.activeTab || 'keypad');
+      applyRoleBasedNavigation(isAdmin);
+
+      // Admin defaults straight to Admin Panel; regular user defaults to Keypad
+      switchDashboardTab(isAdmin ? 'admin' : 'keypad');
       renderFirestoreStatusUI();
 
       const setText = (id, val) => {
@@ -1683,20 +2130,76 @@
         if (el) el.textContent = val;
       };
 
+      const initial = (userObj.displayName || userObj.username || 'U')[0].toUpperCase();
       setText('header-my-number', userObj.phoneNumber);
-      setText('mobile-my-number', userObj.phoneNumber);
+      setText('topbar-my-number', userObj.phoneNumber);
       setText('keypad-my-number', userObj.phoneNumber);
       setText('settings-my-number', userObj.phoneNumber);
       setText('settings-display-name', userObj.displayName);
-      setText('settings-user-email', userObj.email);
-      setText('dashboard-user-email', userObj.email);
-      setText('settings-avatar-letter', (userObj.displayName || 'U')[0].toUpperCase());
+      setText('settings-username-label', `@${userObj.username}`);
+      setText('dashboard-user-label', `${userObj.displayName} (@${userObj.username})`);
+      setText('settings-avatar-letter', initial);
+      setText('topbar-avatar', initial);
+      setText('topbar-user-name', userObj.displayName);
+      setText('topbar-role-badge', isAdmin ? 'Admin' : 'User');
+
+      const rolePill = document.getElementById('settings-role-pill');
+      if (rolePill) {
+        rolePill.textContent = isAdmin ? 'Admin' : 'User';
+        rolePill.className = isAdmin
+          ? 'text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-lime-400/15 text-lime-300 border border-lime-400/30'
+          : 'text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+      }
+
+      // Protect Admin from account deletion
+      const deleteBtn = document.getElementById('settings-delete-account-btn');
+      const adminNotice = document.getElementById('admin-protected-notice');
+      if (deleteBtn && adminNotice) {
+        if (isAdmin) {
+          deleteBtn.classList.add('hidden');
+          adminNotice.classList.remove('hidden');
+        } else {
+          deleteBtn.classList.remove('hidden');
+          adminNotice.classList.add('hidden');
+        }
+      }
 
       renderRingtones();
       renderSynthSteps();
-      subscribeContactsAndHistory(userObj.uid);
-      subscribeIncomingCalls(userObj.phoneNumber);
-      setPresenceOnline(userObj.uid, userObj.phoneNumber);
+
+      if (isAdmin) {
+        refreshAdminData();
+        subscribeAdminRealtime();
+      } else {
+        subscribeContactsAndHistory(userObj.uid);
+        subscribeIncomingCalls(userObj.phoneNumber);
+        setPresenceOnline(userObj.uid, userObj.phoneNumber);
+      }
+    }
+
+    function applyRoleBasedNavigation(isAdmin) {
+      const toggle = (id, show, displayClass = 'flex') => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (show) {
+          el.classList.remove('hidden');
+          el.classList.add(displayClass);
+        } else {
+          el.classList.add('hidden');
+          el.classList.remove(displayClass);
+        }
+      };
+
+      // Admin ONLY has Admin Panel & Settings
+      toggle('rail-tab-keypad', !isAdmin);
+      toggle('rail-tab-contacts', !isAdmin);
+      toggle('rail-tab-admin', isAdmin);
+      toggle('rail-tab-settings', true);
+
+      toggle('mobile-tab-keypad', !isAdmin);
+      toggle('mobile-tab-contacts', !isAdmin);
+      toggle('mobile-tab-admin', isAdmin);
+      toggle('mobile-tab-settings', true);
     }
 
     function setPresenceOnline(uid, phoneNumber) {
@@ -1725,14 +2228,24 @@
     };
 
     // -----------------------------------------------------------------------
-    // DASHBOARD NAVIGATION (Keypad, Contacts/History, Settings)
+    // DASHBOARD NAVIGATION
     // -----------------------------------------------------------------------
     window.switchDashboardTab = function(tabName) {
+      const isAdmin = state.currentUser?.role === 'admin';
+      // Enforce tab restrictions for Admin
+      if (isAdmin && (tabName === 'keypad' || tabName === 'contacts')) {
+        tabName = 'admin';
+      }
+      if (!isAdmin && tabName === 'admin') {
+        tabName = 'keypad';
+      }
+
       state.activeTab = tabName;
 
       const panels = {
         keypad: document.getElementById('tab-panel-keypad'),
         contacts: document.getElementById('tab-panel-contacts'),
+        admin: document.getElementById('tab-panel-admin'),
         settings: document.getElementById('tab-panel-settings')
       };
 
@@ -1741,33 +2254,439 @@
         if (key === tabName) {
           el.classList.remove('hidden');
           if (key === 'keypad' || key === 'contacts') el.classList.add('grid');
-          if (key === 'settings') el.classList.add('space-y-6');
+          if (key === 'settings' || key === 'admin') el.classList.add('space-y-6');
         } else {
           el.classList.add('hidden');
           el.classList.remove('grid', 'space-y-6');
         }
       });
 
-      const mobileSub = document.getElementById('mobile-header-subtitle');
-      if (mobileSub) {
-        mobileSub.textContent = tabName === 'keypad' ? 'Keypad' : (tabName === 'contacts' ? 'Contacts / History' : 'Settings');
-      }
+      const titles = {
+        keypad: 'Keypad',
+        contacts: 'Contacts & History',
+        admin: 'Admin Panel',
+        settings: 'Settings & Ringtone Studio'
+      };
+      const subtitles = {
+        keypad: 'Dial any 4-digit Wi-Fi number or 0000 Echo Test Bot',
+        contacts: 'Manage saved 4-digit contacts and call logs',
+        admin: 'Manage approvals, users, bans, numbers, passwords & call logs',
+        settings: 'Profile, database status, ringtones & account security'
+      };
 
-      ['keypad', 'contacts', 'settings'].forEach(key => {
+      const titleEl = document.getElementById('topbar-title');
+      const subEl = document.getElementById('topbar-subtitle');
+      if (titleEl) titleEl.textContent = titles[tabName] || 'CallAndroid';
+      if (subEl) subEl.textContent = subtitles[tabName] || 'Global Wi-Fi Calling';
+
+      ['keypad', 'contacts', 'admin', 'settings'].forEach(key => {
         const rBtn = document.getElementById(`rail-tab-${key}`);
-        if (rBtn) {
+        if (rBtn && !rBtn.classList.contains('hidden')) {
           rBtn.className = key === tabName
-            ? 'w-full flex flex-col lg:flex-row items-center justify-center lg:justify-start gap-1 lg:gap-3.5 px-3 py-3 rounded-2xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold transition-all'
-            : 'w-full flex flex-col lg:flex-row items-center justify-center lg:justify-start gap-1 lg:gap-3.5 px-3 py-3 rounded-2xl text-slate-400 hover:bg-slate-800/70 hover:text-white font-semibold transition-all';
+            ? 'w-full flex flex-col lg:flex-row items-center justify-center lg:justify-start gap-1 lg:gap-3.5 px-3 py-3 rounded-2xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold transition-all relative'
+            : 'w-full flex flex-col lg:flex-row items-center justify-center lg:justify-start gap-1 lg:gap-3.5 px-3 py-3 rounded-2xl text-slate-400 hover:bg-slate-800/70 hover:text-white font-semibold transition-all relative';
         }
         const mBtn = document.getElementById(`mobile-tab-${key}`);
-        if (mBtn) {
+        if (mBtn && !mBtn.classList.contains('hidden')) {
           mBtn.className = key === tabName
-            ? 'flex flex-col items-center justify-center py-1.5 rounded-xl text-emerald-400 bg-emerald-500/10 font-bold text-[11px] gap-1 transition'
-            : 'flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 font-semibold text-[11px] gap-1 transition';
+            ? 'flex-1 flex flex-col items-center justify-center py-1.5 rounded-xl text-lime-300 bg-emerald-500/15 font-bold text-[11px] gap-1 transition relative'
+            : 'flex-1 flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 font-semibold text-[11px] gap-1 transition relative';
         }
       });
+
+      if (tabName === 'admin' && isAdmin) {
+        refreshAdminData();
+      }
       if (window.lucide) lucide.createIcons();
+    };
+
+    // -----------------------------------------------------------------------
+    // ADMIN PANEL LOGIC
+    // -----------------------------------------------------------------------
+    function subscribeAdminRealtime() {
+      if (!firestoreStatus.available) return;
+      if (state.unsubAdminUsers) { try { state.unsubAdminUsers(); } catch (e) {} }
+      if (state.unsubAdminPending) { try { state.unsubAdminPending(); } catch (e) {} }
+
+      try {
+        state.unsubAdminUsers = onSnapshot(collection(db, 'users'), () => refreshAdminData(), () => {});
+        state.unsubAdminPending = onSnapshot(collection(db, 'pendingApprovals'), () => refreshAdminData(), () => {});
+      } catch (e) {}
+    }
+
+    window.refreshAdminData = async function() {
+      if (state.currentUser?.role !== 'admin') return;
+      state.adminUsers = await fetchAllKnownUsers();
+      state.adminPending = await fetchAllPendingApprovals();
+
+      const activeUsers = state.adminUsers.filter(u => !u.banned).length;
+      const bannedUsers = state.adminUsers.filter(u => u.banned).length;
+      const pendingOnly = state.adminPending.filter(p => p.status === 'pending');
+
+      const setText = (id, v) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = v;
+      };
+      setText('admin-stat-users', state.adminUsers.length);
+      setText('admin-stat-active', activeUsers);
+      setText('admin-stat-pending', pendingOnly.length);
+      setText('admin-stat-banned', bannedUsers);
+
+      // Update pending badges on nav
+      ['rail-pending-badge', 'mobile-pending-badge'].forEach(id => {
+        const b = document.getElementById(id);
+        if (!b) return;
+        if (pendingOnly.length > 0) {
+          b.textContent = pendingOnly.length;
+          b.classList.remove('hidden');
+        } else {
+          b.classList.add('hidden');
+        }
+      });
+
+      renderAdminPending();
+      renderAdminUsers();
+    };
+
+    function renderAdminPending() {
+      const container = document.getElementById('admin-pending-list');
+      if (!container) return;
+      const pendingOnly = state.adminPending.filter(p => p.status === 'pending');
+
+      if (!pendingOnly.length) {
+        container.innerHTML = `
+          <div class="text-center py-6 text-slate-400 text-xs bg-slate-950/40 rounded-2xl border border-slate-800/80">
+            <i class="fa-solid fa-circle-check text-emerald-400 text-lg mb-1.5 block"></i>
+            No pending account approval requests right now.
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = pendingOnly.map(req => {
+        const timeStr = req.createdAt ? new Date(req.createdAt).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+        return `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-amber-500/5 border border-amber-500/25">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <p class="font-bold text-sm text-white">${escapeHtml(req.displayName)}</p>
+                <span class="font-mono text-xs text-lime-300">@${escapeHtml(req.username)}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                  +${req.existingCount || 2} existing
+                </span>
+              </div>
+              <p class="text-[11px] text-slate-400 font-mono mt-1">Device: ${escapeHtml(req.deviceId || 'unknown')} • ${escapeHtml(timeStr)}</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="handlePendingApproval('${escapeHtml(req.id)}', 'accept')"
+                class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition">
+                <i class="fa-solid fa-check mr-1"></i>Accept
+              </button>
+              <button type="button" onclick="handlePendingApproval('${escapeHtml(req.id)}', 'decline')"
+                class="px-3.5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 text-xs font-bold transition">
+                <i class="fa-solid fa-xmark mr-1"></i>Decline
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.handlePendingApproval = async function(reqId, action) {
+      const pending = loadLocalPendingApprovals();
+      const idx = pending.findIndex(p => p.id === reqId);
+      const req = idx >= 0 ? pending[idx] : state.adminPending.find(p => p.id === reqId);
+      if (!req) return;
+
+      if (action === 'accept') {
+        const uid = 'user_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+        const phoneNumber = await generateUnique4DigitNumber(uid);
+        const profileObj = {
+          uid,
+          username: req.username,
+          email: usernameToEmail(req.username),
+          password: req.password,
+          displayName: req.displayName,
+          phoneNumber,
+          role: 'user',
+          banned: false,
+          deviceId: req.deviceId || '',
+          activeRingtoneId: 'default-pixel',
+          customRingtones: [],
+          createdAt: Date.now()
+        };
+
+        upsertLocalUser(profileObj);
+        writeLocalFallback(uid, 'profile', profileObj);
+
+        if (firestoreStatus.available) {
+          try {
+            await safeSetDoc(doc(db, 'numbers', phoneNumber), {
+              uid,
+              username: req.username,
+              displayName: req.displayName,
+              phoneNumber,
+              createdAt: serverTimestamp()
+            });
+            await safeSetDoc(doc(db, 'users', uid), profileObj);
+            await safeUpdateDoc(doc(db, 'pendingApprovals', reqId), { status: 'approved' });
+          } catch (e) {}
+        }
+
+        const updatedPending = pending.filter(p => p.id !== reqId);
+        saveLocalPendingApprovals(updatedPending);
+        showToast(`Approved @${req.username} (ID: ${phoneNumber})`, 'success');
+      } else {
+        const updatedPending = pending.map(p => p.id === reqId ? { ...p, status: 'declined' } : p);
+        saveLocalPendingApprovals(updatedPending);
+        if (firestoreStatus.available) {
+          try { await safeUpdateDoc(doc(db, 'pendingApprovals', reqId), { status: 'declined' }); } catch (e) {}
+        }
+        showToast(`Declined request for @${req.username}`, 'info');
+      }
+
+      refreshAdminData();
+    };
+
+    window.renderAdminUsers = function() {
+      const container = document.getElementById('admin-users-list');
+      if (!container) return;
+      const q = (document.getElementById('admin-user-search')?.value || '').trim().toLowerCase();
+
+      const filtered = state.adminUsers.filter(u =>
+        (u.displayName || '').toLowerCase().includes(q) ||
+        (u.username || '').toLowerCase().includes(q) ||
+        (u.phoneNumber || '').includes(q)
+      );
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="text-center py-8 text-slate-400 text-xs">No users match your search.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(u => {
+        const isAdminRow = u.role === 'admin' || u.uid === ADMIN_UID;
+        const statusBadge = u.banned
+          ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30">Banned</span>`
+          : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Active</span>`;
+
+        return `
+          <div class="p-4 rounded-2xl bg-slate-950/65 border ${u.banned ? 'border-rose-500/25' : 'border-slate-800/90'} flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-2xl ${isAdminRow ? 'bg-lime-400 text-slate-950' : 'bg-emerald-500/15 text-emerald-300'} font-extrabold flex items-center justify-center shrink-0">
+                ${escapeHtml((u.displayName || u.username || '?')[0].toUpperCase())}
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <p class="font-bold text-sm text-white truncate">${escapeHtml(u.displayName)}</p>
+                  <span class="font-mono text-xs text-slate-400">@${escapeHtml(u.username)}</span>
+                  ${isAdminRow ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-lime-400/15 text-lime-300 border border-lime-400/30">Admin • Protected</span>` : statusBadge}
+                </div>
+                <p class="text-[11px] font-mono text-slate-400 mt-1">
+                  ID: <span class="text-lime-300 font-bold tracking-wider">${escapeHtml(u.phoneNumber || '----')}</span>
+                  • Pass: <span class="text-slate-300">${escapeHtml(u.password || '••••••')}</span>
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 flex-wrap shrink-0">
+              <button type="button" onclick="openAdminHistoryModal('${escapeHtml(u.uid)}')"
+                class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-sky-300 transition">
+                <i class="fa-solid fa-clock-rotate-left mr-1"></i>History
+              </button>
+              <button type="button" onclick="openAdminNumberModal('${escapeHtml(u.uid)}')"
+                class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-emerald-300 transition">
+                <i class="fa-solid fa-hashtag mr-1"></i>Number
+              </button>
+              <button type="button" onclick="openAdminPasswordModal('${escapeHtml(u.uid)}')"
+                class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-amber-300 transition">
+                <i class="fa-solid fa-key mr-1"></i>Password
+              </button>
+              ${isAdminRow ? '' : `
+                <button type="button" onclick="toggleBanUser('${escapeHtml(u.uid)}')"
+                  class="px-3 py-1.5 rounded-xl ${u.banned ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30 hover:bg-emerald-500/25' : 'bg-rose-500/15 text-rose-300 border-rose-500/30 hover:bg-rose-500/25'} border text-xs font-bold transition">
+                  <i class="fa-solid ${u.banned ? 'fa-user-check' : 'fa-ban'} mr-1"></i>${u.banned ? 'Unban' : 'Ban'}
+                </button>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('');
+    };
+
+    window.toggleBanUser = async function(uid) {
+      const target = state.adminUsers.find(u => u.uid === uid);
+      if (!target || target.role === 'admin' || uid === ADMIN_UID) return;
+      const nextBanned = !target.banned;
+
+      upsertLocalUser({ ...target, banned: nextBanned });
+      if (firestoreStatus.available) {
+        try { await safeUpdateDoc(doc(db, 'users', uid), { banned: nextBanned }); } catch (e) {}
+      }
+
+      showToast(`${target.displayName} ${nextBanned ? 'banned' : 'unbanned'}`, nextBanned ? 'error' : 'success');
+      refreshAdminData();
+    };
+
+    window.openAdminNumberModal = function(uid) {
+      const target = state.adminUsers.find(u => u.uid === uid);
+      if (!target) return;
+      document.getElementById('admin-number-uid').value = uid;
+      document.getElementById('admin-number-target-label').textContent = `Updating 4-digit line for ${target.displayName} (@${target.username})`;
+      document.getElementById('admin-new-number-input').value = target.phoneNumber || '';
+      const m = document.getElementById('admin-number-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    };
+
+    window.closeAdminNumberModal = function() {
+      const m = document.getElementById('admin-number-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    };
+
+    window.saveAdminPhoneNumber = async function(event) {
+      event.preventDefault();
+      const uid = document.getElementById('admin-number-uid').value;
+      const newNum = (document.getElementById('admin-new-number-input').value || '').replace(/\D/g, '').slice(0, 4);
+      if (newNum.length !== 4 || newNum === '0000') {
+        showToast('Enter a valid 4-digit number (not 0000)', 'error');
+        return;
+      }
+
+      const conflict = state.adminUsers.find(u => u.uid !== uid && u.phoneNumber === newNum);
+      if (conflict) {
+        showToast(`Number ${newNum} is already assigned to @${conflict.username}`, 'error');
+        return;
+      }
+
+      const target = state.adminUsers.find(u => u.uid === uid);
+      if (!target) return;
+      const oldNum = target.phoneNumber;
+
+      upsertLocalUser({ ...target, phoneNumber: newNum });
+      if (firestoreStatus.available) {
+        try {
+          if (oldNum && oldNum !== newNum) {
+            await safeDeleteDoc(doc(db, 'numbers', oldNum));
+          }
+          await safeSetDoc(doc(db, 'numbers', newNum), {
+            uid,
+            username: target.username,
+            displayName: target.displayName,
+            phoneNumber: newNum,
+            updatedAt: serverTimestamp()
+          });
+          await safeUpdateDoc(doc(db, 'users', uid), { phoneNumber: newNum });
+        } catch (e) {}
+      }
+
+      if (state.currentUser?.uid === uid) {
+        state.currentUser.phoneNumber = newNum;
+        ['header-my-number', 'topbar-my-number', 'keypad-my-number', 'settings-my-number'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = newNum;
+        });
+      }
+
+      closeAdminNumberModal();
+      showToast(`Changed @${target.username}'s number to ${newNum}`, 'success');
+      refreshAdminData();
+    };
+
+    window.openAdminPasswordModal = function(uid) {
+      const target = state.adminUsers.find(u => u.uid === uid);
+      if (!target) return;
+      document.getElementById('admin-password-uid').value = uid;
+      document.getElementById('admin-password-target-label').textContent = `Setting new password for ${target.displayName} (@${target.username})`;
+      document.getElementById('admin-new-password-input').value = '';
+      const m = document.getElementById('admin-password-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    };
+
+    window.closeAdminPasswordModal = function() {
+      const m = document.getElementById('admin-password-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    };
+
+    window.saveAdminPassword = async function(event) {
+      event.preventDefault();
+      const uid = document.getElementById('admin-password-uid').value;
+      const newPass = (document.getElementById('admin-new-password-input').value || '').trim();
+      if (newPass.length < 6) {
+        showToast('Password must be at least 6 characters', 'error');
+        return;
+      }
+
+      const target = state.adminUsers.find(u => u.uid === uid);
+      if (!target) return;
+
+      upsertLocalUser({ ...target, password: newPass });
+      if (firestoreStatus.available && uid !== ADMIN_UID) {
+        try { await safeUpdateDoc(doc(db, 'users', uid), { password: newPass }); } catch (e) {}
+      }
+
+      closeAdminPasswordModal();
+      showToast(`Password updated for @${target.username}`, 'success');
+      refreshAdminData();
+    };
+
+    window.openAdminHistoryModal = async function(uid) {
+      const target = state.adminUsers.find(u => u.uid === uid);
+      if (!target) return;
+      document.getElementById('admin-history-target-label').textContent = `${target.displayName} (@${target.username}) • ID: ${target.phoneNumber}`;
+
+      const listEl = document.getElementById('admin-history-list');
+      listEl.innerHTML = `<div class="text-center py-6 text-xs text-slate-400">Loading call history...</div>`;
+
+      const m = document.getElementById('admin-history-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+
+      let logs = readLocalFallback(uid, 'history', []);
+      if (firestoreStatus.available && uid !== ADMIN_UID) {
+        try {
+          const snap = await safeGetDocs(collection(db, 'users', uid, 'history'));
+          if (!snap.empty) {
+            logs = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+          }
+        } catch (e) {}
+      }
+
+      if (!logs.length) {
+        listEl.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">No call history recorded for this user.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = logs.map(item => {
+        const outcome = item.outcome || 'sent';
+        const badge = outcome === 'declined'
+          ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30">Declined</span>`
+          : (outcome === 'initiated'
+            ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Initiated</span>`
+            : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">Sent</span>`);
+        const timeStr = item.timestamp ? new Date(item.timestamp).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+        return `
+          <div class="p-3 rounded-2xl bg-slate-950/70 border border-slate-800 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <p class="font-bold text-sm text-white truncate">${escapeHtml(item.peerName || item.peerNumber)}</p>
+                ${badge}
+              </div>
+              <p class="text-[11px] text-slate-400 font-mono mt-0.5">
+                ${escapeHtml(item.peerNumber)} • ${escapeHtml(item.direction || 'outgoing')} • ${formatDuration(item.durationSec)} • ${escapeHtml(timeStr)}
+              </p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    };
+
+    window.closeAdminHistoryModal = function() {
+      const m = document.getElementById('admin-history-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
     };
 
     // -----------------------------------------------------------------------
@@ -1805,7 +2724,6 @@
         gain.gain.setValueAtTime(0.08, now);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
         gain.connect(ctx.destination);
-
         freqs.forEach(f => {
           const osc = ctx.createOscillator();
           osc.type = 'sine';
@@ -1822,10 +2740,7 @@
     }
 
     window.stopRingtonePreview = function() {
-      if (ringtoneInterval) {
-        clearInterval(ringtoneInterval);
-        ringtoneInterval = null;
-      }
+      if (ringtoneInterval) { clearInterval(ringtoneInterval); ringtoneInterval = null; }
       if (ringtoneAudioEl) {
         try { ringtoneAudioEl.pause(); ringtoneAudioEl.currentTime = 0; } catch (e) {}
         ringtoneAudioEl = null;
@@ -1852,10 +2767,7 @@
         if (!ctx) return;
         const freq = notes[step % notes.length];
         step++;
-        if (!loop && step > notes.length) {
-          stopRingtonePreview();
-          return;
-        }
+        if (!loop && step > notes.length) { stopRingtonePreview(); return; }
         if (freq > 0) {
           try {
             const now = ctx.currentTime;
@@ -1910,9 +2822,7 @@
 
     function syncDialDisplay() {
       const inp = document.getElementById('dial-display-input');
-      if (inp && inp.value !== state.dialedNumber) {
-        inp.value = state.dialedNumber;
-      }
+      if (inp && inp.value !== state.dialedNumber) inp.value = state.dialedNumber;
       updateDialedMatchPreview();
     }
 
@@ -1923,10 +2833,8 @@
       if (match && state.dialedNumber.length > 0) {
         card.classList.remove('hidden');
         card.classList.add('flex');
-        const nameEl = document.getElementById('dialed-match-name');
-        const subEl = document.getElementById('dialed-match-sub');
-        if (nameEl) nameEl.textContent = match.name;
-        if (subEl) subEl.textContent = `4-digit code: ${match.number}`;
+        document.getElementById('dialed-match-name').textContent = match.name;
+        document.getElementById('dialed-match-sub').textContent = `4-digit code: ${match.number}`;
       } else {
         card.classList.add('hidden');
         card.classList.remove('flex');
@@ -1944,13 +2852,11 @@
     };
 
     // -----------------------------------------------------------------------
-    // OUTGOING, INCOMING & ACTIVE WI-FI CALLS (WebRTC + Firestore + Fallback)
+    // OUTGOING, INCOMING & MUTUAL HANG-UP ("WHOLE LINE GOES DEAD")
     // -----------------------------------------------------------------------
     function updateRtcDiagnostics(pcState = 'closed', iceState = 'new') {
       const diag = document.getElementById('active-call-rtc-diag');
-      if (diag) {
-        diag.textContent = `RTC: ${pcState} • ICE: ${iceState}`;
-      }
+      if (diag) diag.textContent = `RTC: ${pcState} • ICE: ${iceState}`;
     }
 
     async function setupLocalAudioStream() {
@@ -1965,6 +2871,34 @@
       } catch (e) {
         return { stream: null, hasMic: false };
       }
+    }
+
+    function subscribeToActiveCallDisconnect(callId) {
+      if (state.unsubActiveCallDoc) {
+        try { state.unsubActiveCallDoc(); } catch (e) {}
+        state.unsubActiveCallDoc = null;
+      }
+      if (!firestoreStatus.available || !callId || callId.startsWith('sim_')) return;
+
+      state.unsubActiveCallDoc = onSnapshot(doc(db, 'calls', callId), async (snap) => {
+        if (!state.activeCall || state.activeCall.id !== callId) return;
+        if (!snap.exists()) {
+          // Call doc deleted -> whole line goes dead
+          endCurrentCall('completed', true, true);
+          return;
+        }
+        const d = snap.data();
+        if (d.status === 'connected' && d.answer && state.peerConnection && !state.peerConnection.currentRemoteDescription) {
+          try { await state.peerConnection.setRemoteDescription(new RTCSessionDescription(d.answer)); } catch (e) {}
+          if (state.callFallbackTimer) clearTimeout(state.callFallbackTimer);
+          connectActiveCall('Connected (Wi-Fi) • 00:00');
+        } else if (d.status === 'declined') {
+          showToast('Call declined — line disconnected', 'error');
+          endCurrentCall('declined', true, false);
+        } else if (d.status === 'ended') {
+          endCurrentCall('completed', true, true);
+        }
+      }, () => {});
     }
 
     function createPeerConnection(callId, role) {
@@ -1986,36 +2920,34 @@
           }
         };
 
+        // Mutual disconnect when peer connection drops or closes
         pc.onconnectionstatechange = () => {
           updateRtcDiagnostics(pc.connectionState, pc.iceConnectionState);
           if (pc.connectionState === 'connected' && state.activeCall && state.activeCall.id === callId) {
             if (state.callFallbackTimer) clearTimeout(state.callFallbackTimer);
             connectActiveCall('Connected (P2P Wi-Fi) • 00:00');
+          } else if (['disconnected', 'failed', 'closed'].includes(pc.connectionState)) {
+            if (state.activeCall && state.activeCall.id === callId) {
+              endCurrentCall('completed', false, true);
+            }
           }
         };
 
         pc.oniceconnectionstatechange = () => {
           updateRtcDiagnostics(pc.connectionState, pc.iceConnectionState);
+          if (['failed', 'closed'].includes(pc.iceConnectionState)) {
+            if (state.activeCall && state.activeCall.id === callId) {
+              endCurrentCall('completed', false, true);
+            }
+          }
         };
 
-        const localCandidatesCol = collection(
-          db,
-          'calls',
-          callId,
-          role === 'caller' ? 'callerCandidates' : 'calleeCandidates'
-        );
-        const remoteCandidatesCol = collection(
-          db,
-          'calls',
-          callId,
-          role === 'caller' ? 'calleeCandidates' : 'callerCandidates'
-        );
+        const localCandidatesCol = collection(db, 'calls', callId, role === 'caller' ? 'callerCandidates' : 'calleeCandidates');
+        const remoteCandidatesCol = collection(db, 'calls', callId, role === 'caller' ? 'calleeCandidates' : 'callerCandidates');
 
         pc.onicecandidate = async (event) => {
           if (event.candidate && firestoreStatus.available) {
-            try {
-              await safeAddDoc(localCandidatesCol, event.candidate.toJSON(), 2000);
-            } catch (e) {}
+            try { await safeAddDoc(localCandidatesCol, event.candidate.toJSON(), 2000); } catch (e) {}
           }
         };
 
@@ -2028,9 +2960,7 @@
           state.unsubIceCandidates = onSnapshot(remoteCandidatesCol, (snap) => {
             snap.docChanges().forEach(async (change) => {
               if (change.type === 'added') {
-                try {
-                  await pc.addIceCandidate(new RTCIceCandidate(change.doc.data()));
-                } catch (e) {}
+                try { await pc.addIceCandidate(new RTCIceCandidate(change.doc.data())); } catch (e) {}
               }
             });
           }, () => {});
@@ -2050,31 +2980,21 @@
       updateCallControlButtons();
       updateRtcDiagnostics('new', 'new');
 
-      const nameEl = document.getElementById('active-call-name');
-      const numEl = document.getElementById('active-call-number');
-      const avEl = document.getElementById('active-call-avatar');
-      const stEl = document.getElementById('active-call-status');
-
-      if (nameEl) nameEl.textContent = peerName || `Line ${peerNumber}`;
-      if (numEl) numEl.textContent = peerNumber;
-      if (avEl) avEl.textContent = (peerName || peerNumber || '?')[0].toUpperCase();
-      if (stEl) stEl.textContent = statusText || 'Calling over Wi-Fi...';
+      document.getElementById('active-call-name').textContent = peerName || `Line ${peerNumber}`;
+      document.getElementById('active-call-number').textContent = peerNumber;
+      document.getElementById('active-call-avatar').textContent = (peerName || peerNumber || '?')[0].toUpperCase();
+      document.getElementById('active-call-status').textContent = statusText || 'Calling over Wi-Fi...';
 
       const overlay = document.getElementById('active-call-overlay');
-      if (overlay) {
-        overlay.classList.remove('hidden');
-        overlay.classList.add('flex');
-      }
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
     }
 
     function connectActiveCall(labelPrefix = 'Connected • 00:00') {
       if (!state.activeCall) return;
       state.activeCall.status = 'connected';
-      if (!state.activeCall.connectedAt) {
-        state.activeCall.connectedAt = Date.now();
-      }
-      const stEl = document.getElementById('active-call-status');
-      if (stEl) stEl.textContent = labelPrefix;
+      if (!state.activeCall.connectedAt) state.activeCall.connectedAt = Date.now();
+      document.getElementById('active-call-status').textContent = labelPrefix;
 
       if (state.callTimerInterval) clearInterval(state.callTimerInterval);
       state.callTimerInterval = setInterval(() => {
@@ -2082,8 +3002,7 @@
         const elapsed = Math.floor((Date.now() - state.activeCall.connectedAt) / 1000);
         const mm = String(Math.floor(elapsed / 60)).padStart(2, '0');
         const ss = String(elapsed % 60).padStart(2, '0');
-        const curStatusEl = document.getElementById('active-call-status');
-        if (curStatusEl) curStatusEl.textContent = `Connected • ${mm}:${ss}`;
+        document.getElementById('active-call-status').textContent = `Connected • ${mm}:${ss}`;
       }, 1000);
     }
 
@@ -2093,7 +3012,6 @@
         showToast('Enter a valid number to call', 'error');
         return;
       }
-
       if (state.activeCall) {
         showToast('A call is already in progress', 'info');
         return;
@@ -2131,9 +3049,7 @@
       const audioInfo = await setupLocalAudioStream();
       let signaled = false;
 
-      if (firestoreStatus.mode === 'probing') {
-        await runFirestoreFallbackCheck(false);
-      }
+      if (firestoreStatus.mode === 'probing') await runFirestoreFallbackCheck(false);
 
       if (firestoreStatus.available && state.currentUser) {
         try {
@@ -2153,27 +3069,7 @@
               createdAt: serverTimestamp()
             }, undefined, 2500);
             signaled = true;
-
-            if (state.unsubActiveCallDoc) {
-              try { state.unsubActiveCallDoc(); } catch (e) {}
-            }
-            state.unsubActiveCallDoc = onSnapshot(doc(db, 'calls', callId), async (snap) => {
-              if (!snap.exists() || !state.activeCall || state.activeCall.id !== callId) return;
-              markFirestoreLive();
-              const d = snap.data();
-              if (d.status === 'connected' && d.answer && state.peerConnection && !state.peerConnection.currentRemoteDescription) {
-                try {
-                  await state.peerConnection.setRemoteDescription(new RTCSessionDescription(d.answer));
-                } catch (e) {}
-                if (state.callFallbackTimer) clearTimeout(state.callFallbackTimer);
-                connectActiveCall('Connected (Wi-Fi) • 00:00');
-              } else if (d.status === 'declined') {
-                showToast(`${displayName} declined the call`, 'error');
-                endCurrentCall('declined');
-              } else if (d.status === 'ended') {
-                endCurrentCall('completed');
-              }
-            }, (err) => markFirestoreFallback(err?.code || err?.message || 'Call listener error'));
+            subscribeToActiveCallDisconnect(callId);
           }
         } catch (err) {
           markFirestoreFallback(err?.code || err?.message || 'Signaling fallback');
@@ -2193,10 +3089,7 @@
     };
 
     function subscribeIncomingCalls(myNumber) {
-      if (state.unsubCalls) {
-        try { state.unsubCalls(); } catch (e) {}
-        state.unsubCalls = null;
-      }
+      if (state.unsubCalls) { try { state.unsubCalls(); } catch (e) {} state.unsubCalls = null; }
       if (!myNumber || (!firestoreStatus.available && firestoreStatus.mode === 'fallback')) return;
 
       try {
@@ -2207,10 +3100,18 @@
               const d = change.doc.data();
               if (d.calleeNumber === myNumber && d.status === 'ringing' && d.offer && !state.activeCall && !state.incomingCall) {
                 triggerIncomingCallModal(d.callId, d.callerNumber, d.callerName, d);
+              } else if (state.incomingCall && state.incomingCall.id === d.callId && (d.status === 'ended' || d.status === 'declined')) {
+                // Caller hung up before callee answered
+                stopRingtonePreview();
+                const overlay = document.getElementById('incoming-call-overlay');
+                overlay.classList.add('hidden');
+                overlay.classList.remove('flex');
+                state.incomingCall = null;
+                showToast('Call ended — line disconnected', 'info');
               }
             }
           });
-        }, (err) => markFirestoreFallback(err?.code || err?.message || 'Incoming calls error'));
+        }, () => {});
       } catch (e) {}
     }
 
@@ -2227,19 +3128,13 @@
       const num = callerNumber || '0000';
       state.incomingCall = { id: callId, callerNumber: num, callerName: name, callData };
 
-      const nameEl = document.getElementById('incoming-caller-name');
-      const numEl = document.getElementById('incoming-caller-number');
-      const avEl = document.getElementById('incoming-caller-avatar');
-
-      if (nameEl) nameEl.textContent = name;
-      if (numEl) numEl.textContent = num;
-      if (avEl) avEl.textContent = name[0].toUpperCase();
+      document.getElementById('incoming-caller-name').textContent = name;
+      document.getElementById('incoming-caller-number').textContent = num;
+      document.getElementById('incoming-caller-avatar').textContent = name[0].toUpperCase();
 
       const overlay = document.getElementById('incoming-call-overlay');
-      if (overlay) {
-        overlay.classList.remove('hidden');
-        overlay.classList.add('flex');
-      }
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
 
       sendLocalAppNotification('Incoming Wi-Fi Call', `${name} (${num}) is calling you.`);
       startActiveRingtone(true);
@@ -2251,10 +3146,8 @@
       stopRingtonePreview();
 
       const overlay = document.getElementById('incoming-call-overlay');
-      if (overlay) {
-        overlay.classList.add('hidden');
-        overlay.classList.remove('flex');
-      }
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
       state.incomingCall = null;
 
       state.activeCall = {
@@ -2270,6 +3163,9 @@
 
       openActiveCallOverlay(callerNumber, callerName, 'Connected (Wi-Fi) • 00:00');
       connectActiveCall('Connected (Wi-Fi) • 00:00');
+
+      // Callee ALSO subscribes to call document so mutual hang-up works immediately
+      subscribeToActiveCallDisconnect(id);
 
       await setupLocalAudioStream();
       if (!id.startsWith('sim_') && callData?.offer && firestoreStatus.available) {
@@ -2294,10 +3190,8 @@
       stopRingtonePreview();
 
       const overlay = document.getElementById('incoming-call-overlay');
-      if (overlay) {
-        overlay.classList.add('hidden');
-        overlay.classList.remove('flex');
-      }
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
       state.incomingCall = null;
 
       await logCallHistoryEntry({
@@ -2311,50 +3205,46 @@
       if (!id.startsWith('sim_') && firestoreStatus.available) {
         try { await safeUpdateDoc(doc(db, 'calls', id), { status: 'declined' }); } catch (e) {}
       }
-      showToast('Call declined', 'info');
+      showToast('Call declined — line disconnected', 'info');
     };
 
     window.hangUpCall = function() {
-      endCurrentCall('completed');
+      endCurrentCall('completed', false, true);
     };
 
-    async function endCurrentCall(reason = 'completed') {
-      if (state.callTimerInterval) {
-        clearInterval(state.callTimerInterval);
-        state.callTimerInterval = null;
-      }
-      if (state.callFallbackTimer) {
-        clearTimeout(state.callFallbackTimer);
-        state.callFallbackTimer = null;
-      }
-      if (state.unsubActiveCallDoc) {
-        try { state.unsubActiveCallDoc(); } catch (e) {}
-        state.unsubActiveCallDoc = null;
-      }
-      if (state.unsubIceCandidates) {
-        try { state.unsubIceCandidates(); } catch (e) {}
-        state.unsubIceCandidates = null;
-      }
-      if (state.peerConnection) {
-        try { state.peerConnection.close(); } catch (e) {}
-        state.peerConnection = null;
-      }
-      if (state.localStream) {
-        state.localStream.getTracks().forEach(t => t.stop());
-        state.localStream = null;
-      }
+    async function endCurrentCall(reason = 'completed', fromRemote = false, showDisconnectedToast = true) {
+      if (state.callTimerInterval) { clearInterval(state.callTimerInterval); state.callTimerInterval = null; }
+      if (state.callFallbackTimer) { clearTimeout(state.callFallbackTimer); state.callFallbackTimer = null; }
+      if (state.unsubActiveCallDoc) { try { state.unsubActiveCallDoc(); } catch (e) {} state.unsubActiveCallDoc = null; }
+      if (state.unsubIceCandidates) { try { state.unsubIceCandidates(); } catch (e) {} state.unsubIceCandidates = null; }
+      if (state.peerConnection) { try { state.peerConnection.close(); } catch (e) {} state.peerConnection = null; }
+      if (state.localStream) { state.localStream.getTracks().forEach(t => t.stop()); state.localStream = null; }
 
+      stopRingtonePreview();
       updateRtcDiagnostics('closed', 'closed');
 
-      const overlay = document.getElementById('active-call-overlay');
-      if (overlay) {
-        overlay.classList.add('hidden');
-        overlay.classList.remove('flex');
-      }
+      ['active-call-overlay', 'incoming-call-overlay'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+        }
+      });
 
       const call = state.activeCall;
       state.activeCall = null;
+      state.incomingCall = null;
       if (!call) return;
+
+      // Notify remote peer FIRST so both ends immediately disconnect
+      if (!fromRemote && !call.isBot && !call.isSimulated && !call.id.startsWith('sim_') && firestoreStatus.available) {
+        try {
+          await safeUpdateDoc(doc(db, 'calls', call.id), {
+            status: reason === 'declined' ? 'declined' : 'ended',
+            endedAt: Date.now()
+          });
+        } catch (e) {}
+      }
 
       const durationSec = call.connectedAt ? Math.max(0, Math.floor((Date.now() - call.connectedAt) / 1000)) : 0;
       const outcome = reason === 'declined'
@@ -2369,8 +3259,8 @@
         durationSec
       });
 
-      if (!call.isBot && !call.isSimulated && !call.id.startsWith('sim_') && firestoreStatus.available) {
-        try { await safeUpdateDoc(doc(db, 'calls', call.id), { status: 'ended' }); } catch (e) {}
+      if (showDisconnectedToast) {
+        showToast('Call ended — line disconnected', 'info');
       }
     }
 
@@ -2398,18 +3288,14 @@
 
     window.toggleMute = function() {
       state.isMuted = !state.isMuted;
-      if (state.localStream) {
-        state.localStream.getAudioTracks().forEach(t => { t.enabled = !state.isMuted; });
-      }
+      if (state.localStream) state.localStream.getAudioTracks().forEach(t => { t.enabled = !state.isMuted; });
       updateCallControlButtons();
       showToast(state.isMuted ? 'Microphone muted' : 'Microphone unmuted', 'info');
     };
 
     window.toggleHold = function() {
       state.isOnHold = !state.isOnHold;
-      if (state.localStream) {
-        state.localStream.getAudioTracks().forEach(t => { t.enabled = !state.isOnHold && !state.isMuted; });
-      }
+      if (state.localStream) state.localStream.getAudioTracks().forEach(t => { t.enabled = !state.isOnHold && !state.isMuted; });
       updateCallControlButtons();
       showToast(state.isOnHold ? 'Call on hold' : 'Call resumed', 'info');
     };
@@ -2443,56 +3329,42 @@
             writeLocalFallback(uid, 'contacts', state.contacts);
             renderContacts();
             updateDialedMatchPreview();
-          }, (err) => markFirestoreFallback(err?.code || err?.message || 'Contacts sync error'));
+          }, () => {});
         } catch (e) {}
 
         try {
           state.unsubHistory = onSnapshot(collection(db, 'users', uid, 'history'), (snap) => {
             markFirestoreLive();
-            state.history = snap.docs
-              .map(d => ({ id: d.id, ...d.data() }))
-              .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+            state.history = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
             writeLocalFallback(uid, 'history', state.history);
             renderCallHistory();
-          }, (err) => markFirestoreFallback(err?.code || err?.message || 'History sync error'));
+          }, () => {});
         } catch (e) {}
       }
     }
 
     window.openContactModal = function(contact = null) {
+      document.getElementById('contact-modal-title').textContent = contact ? 'Edit Contact' : 'Add Contact';
+      document.getElementById('contact-edit-id').value = contact ? contact.id : '';
+      document.getElementById('contact-name-input').value = contact ? contact.name : '';
+      document.getElementById('contact-number-input').value = contact ? contact.number : '';
       const modal = document.getElementById('contact-modal');
-      const titleEl = document.getElementById('contact-modal-title');
-      const idEl = document.getElementById('contact-edit-id');
-      const nameEl = document.getElementById('contact-name-input');
-      const numEl = document.getElementById('contact-number-input');
-
-      if (titleEl) titleEl.textContent = contact ? 'Edit Contact' : 'Add Contact';
-      if (idEl) idEl.value = contact ? contact.id : '';
-      if (nameEl) nameEl.value = contact ? contact.name : '';
-      if (numEl) numEl.value = contact ? contact.number : '';
-
-      if (modal) {
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
     };
 
     window.closeContactModal = function() {
       const modal = document.getElementById('contact-modal');
-      if (modal) {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      }
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     };
 
     window.saveContactForm = async function(event) {
       event.preventDefault();
       if (!state.currentUser) return;
-
-      const id = (document.getElementById('contact-edit-id')?.value || '').trim();
-      const name = (document.getElementById('contact-name-input')?.value || '').trim();
-      const number = (document.getElementById('contact-number-input')?.value || '').replace(/\D/g, '').slice(0, 4);
-
+      const id = document.getElementById('contact-edit-id').value.trim();
+      const name = document.getElementById('contact-name-input').value.trim();
+      const number = document.getElementById('contact-number-input').value.replace(/\D/g, '').slice(0, 4);
       if (!name || number.length !== 4) {
         showToast('Enter a name and a 4-digit number', 'error');
         return;
@@ -2500,12 +3372,10 @@
 
       const uid = state.currentUser.uid;
       closeContactModal();
-
       if (id) {
         state.contacts = state.contacts.map(c => c.id === id ? { ...c, name, number } : c);
       } else {
-        const tempId = 'local_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
-        state.contacts = [{ id: tempId, name, number }, ...state.contacts];
+        state.contacts = [{ id: 'local_' + Date.now(), name, number }, ...state.contacts];
       }
       writeLocalFallback(uid, 'contacts', state.contacts);
       renderContacts();
@@ -2519,7 +3389,7 @@
         }
         showToast('Contact saved', 'success');
       } catch (e) {
-        showToast('Contact saved in fallback', 'info');
+        showToast('Contact saved locally', 'info');
       }
     };
 
@@ -2535,7 +3405,6 @@
       writeLocalFallback(uid, 'contacts', state.contacts);
       renderContacts();
       updateDialedMatchPreview();
-
       if (!contactId.startsWith('local_')) {
         try { await safeDeleteDoc(doc(db, 'users', uid, 'contacts', contactId)); } catch (e) {}
       }
@@ -2550,35 +3419,24 @@
     };
 
     function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
     function renderContacts() {
       const container = document.getElementById('contacts-list');
       if (!container) return;
       const q = (document.getElementById('contact-search-input')?.value || '').trim().toLowerCase();
-
-      const filtered = state.contacts.filter(c =>
-        (c.name || '').toLowerCase().includes(q) || (c.number || '').includes(q)
-      );
+      const filtered = state.contacts.filter(c => (c.name || '').toLowerCase().includes(q) || (c.number || '').includes(q));
 
       if (!filtered.length) {
-        container.innerHTML = `
-          <div class="text-center py-10 text-slate-400 text-xs">
-            <i class="fa-regular fa-address-book text-2xl mb-2 block text-slate-600"></i>
-            No contacts yet. Tap <strong>Add Contact</strong> to save a 4-digit number.
-          </div>`;
+        container.innerHTML = `<div class="text-center py-10 text-slate-400 text-xs"><i class="fa-regular fa-address-book text-2xl mb-2 block text-slate-600"></i>No contacts yet. Tap <strong>Add Contact</strong> to save a 4-digit number.</div>`;
         return;
       }
 
       container.innerHTML = filtered.map(c => `
-        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-900/80 border border-slate-800/90 hover:border-slate-700 transition">
+        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-950/65 border border-slate-800/90 hover:border-emerald-500/30 transition">
           <div class="flex items-center gap-3 min-w-0">
-            <div class="w-10 h-10 rounded-2xl bg-emerald-500/15 text-emerald-400 font-bold flex items-center justify-center shrink-0">
+            <div class="w-10 h-10 rounded-2xl bg-emerald-500/15 text-lime-300 font-bold flex items-center justify-center shrink-0">
               ${escapeHtml((c.name || '?')[0].toUpperCase())}
             </div>
             <div class="min-w-0">
@@ -2592,7 +3450,7 @@
               <i class="fa-solid fa-phone text-xs"></i>
             </button>
             <button type="button" onclick="editContactById('${escapeHtml(c.id)}')"
-              title="Edit" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition">
+              title="Edit" class="w-9 h-9 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 flex items-center justify-center transition">
               <i class="fa-solid fa-pen text-xs"></i>
             </button>
             <button type="button" onclick="deleteContact('${escapeHtml(c.id)}')"
@@ -2620,15 +3478,10 @@
       writeLocalFallback(uid, 'history', state.history);
       renderCallHistory();
 
-      if (state.currentUser && state.currentUser.uid !== 'guest') {
+      if (state.currentUser && state.currentUser.uid !== 'guest' && state.currentUser.uid !== ADMIN_UID) {
         try {
           await safeAddDoc(collection(db, 'users', uid, 'history'), {
-            peerNumber,
-            peerName,
-            direction,
-            outcome,
-            durationSec: entry.durationSec,
-            timestamp: entry.timestamp
+            peerNumber, peerName, direction, outcome, durationSec: entry.durationSec, timestamp: entry.timestamp
           });
         } catch (e) {}
       }
@@ -2649,47 +3502,35 @@
 
     function formatDuration(sec) {
       const s = Math.max(0, Number(sec || 0));
-      const m = Math.floor(s / 60);
-      const rem = s % 60;
-      return `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
     }
 
     function renderCallHistory() {
       const container = document.getElementById('call-history-list');
       if (!container) return;
-
       if (!state.history.length) {
-        container.innerHTML = `
-          <div class="text-center py-10 text-slate-400 text-xs">
-            <i class="fa-solid fa-clock-rotate-left text-2xl mb-2 block text-slate-600"></i>
-            No calls logged yet. Place or receive a Wi-Fi call to see history.
-          </div>`;
+        container.innerHTML = `<div class="text-center py-10 text-slate-400 text-xs"><i class="fa-solid fa-clock-rotate-left text-2xl mb-2 block text-slate-600"></i>No calls logged yet. Place or receive a Wi-Fi call to see history.</div>`;
         return;
       }
 
       container.innerHTML = state.history.map(item => {
         const outcome = item.outcome || 'sent';
-        let badgeHtml = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">Sent</span>`;
-        let iconHtml = `<i class="fa-solid fa-arrow-up-right-from-square text-sky-400"></i>`;
-
-        if (outcome === 'declined') {
-          badgeHtml = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30">Declined</span>`;
-          iconHtml = `<i class="fa-solid fa-phone-slash text-rose-400"></i>`;
-        } else if (outcome === 'initiated') {
-          badgeHtml = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Initiated</span>`;
-          iconHtml = `<i class="fa-solid fa-phone-volume text-emerald-400"></i>`;
-        }
-
-        const timeStr = item.timestamp
-          ? new Date(item.timestamp).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
-          : '';
+        const badgeHtml = outcome === 'declined'
+          ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30">Declined</span>`
+          : (outcome === 'initiated'
+            ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Initiated</span>`
+            : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">Sent</span>`);
+        const iconHtml = outcome === 'declined'
+          ? `<i class="fa-solid fa-phone-slash text-rose-400"></i>`
+          : (outcome === 'initiated'
+            ? `<i class="fa-solid fa-phone-volume text-emerald-400"></i>`
+            : `<i class="fa-solid fa-arrow-up-right-from-square text-sky-400"></i>`);
+        const timeStr = item.timestamp ? new Date(item.timestamp).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
 
         return `
-          <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-900/80 border border-slate-800/90">
+          <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-950/65 border border-slate-800/90">
             <div class="flex items-center gap-3 min-w-0">
-              <div class="w-10 h-10 rounded-2xl bg-slate-800 flex items-center justify-center shrink-0">
-                ${iconHtml}
-              </div>
+              <div class="w-10 h-10 rounded-2xl bg-slate-900 flex items-center justify-center shrink-0">${iconHtml}</div>
               <div class="min-w-0">
                 <div class="flex items-center gap-2 flex-wrap">
                   <p class="font-bold text-sm text-white truncate">${escapeHtml(item.peerName || item.peerNumber)}</p>
@@ -2715,21 +3556,19 @@
     function renderRingtones() {
       const container = document.getElementById('ringtone-list');
       if (!container) return;
-      const all = getAllRingtones();
-
-      container.innerHTML = all.map(r => {
+      container.innerHTML = getAllRingtones().map(r => {
         const selected = r.id === state.activeRingtoneId;
         return `
-          <div class="flex items-center justify-between gap-2 p-3 rounded-2xl border ${selected ? 'bg-emerald-500/10 border-emerald-400/50' : 'bg-slate-900/70 border-slate-800'} transition">
+          <div class="flex items-center justify-between gap-2 p-3 rounded-2xl border ${selected ? 'bg-emerald-500/15 border-lime-400/50' : 'bg-slate-950/65 border-slate-800'} transition">
             <button type="button" onclick="selectRingtone('${escapeHtml(r.id)}')" class="flex items-center gap-2.5 text-left min-w-0 flex-1">
-              <i class="fa-solid ${selected ? 'fa-circle-check text-emerald-400' : 'fa-circle text-slate-600'} text-sm shrink-0"></i>
+              <i class="fa-solid ${selected ? 'fa-circle-check text-lime-300' : 'fa-circle text-slate-600'} text-sm shrink-0"></i>
               <div class="min-w-0">
                 <p class="text-xs sm:text-sm font-bold text-white truncate">${escapeHtml(r.name)}</p>
                 <p class="text-[10px] uppercase tracking-wider text-slate-400">${r.type === 'audio' ? 'Uploaded Audio' : 'Synth Tone'}</p>
               </div>
             </button>
             <button type="button" onclick="previewRingtoneById('${escapeHtml(r.id)}')"
-              class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-emerald-300 shrink-0">
+              class="px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-xs font-semibold text-emerald-300 shrink-0">
               <i class="fa-solid fa-play"></i>
             </button>
           </div>
@@ -2748,15 +3587,12 @@
       const prev = state.activeRingtoneId;
       state.activeRingtoneId = id;
       startActiveRingtone(false);
-      setTimeout(() => {
-        if (state.activeRingtoneId === id) state.activeRingtoneId = prev;
-      }, 1900);
+      setTimeout(() => { if (state.activeRingtoneId === id) state.activeRingtoneId = prev; }, 1900);
     };
 
     window.handleRingtoneUpload = async function(event) {
       const file = event.target.files?.[0];
       if (!file) return;
-
       const validExt = /\.(mp3|wav)$/i.test(file.name);
       const validMime = /audio\/(mpeg|mp3|wav|x-wav|wave)/i.test(file.type);
       if (!validExt && !validMime) {
@@ -2767,11 +3603,9 @@
 
       const reader = new FileReader();
       reader.onload = async () => {
-        const dataUrl = reader.result;
         const ringId = 'audio_' + Date.now();
         const cleanName = file.name.replace(/\.(mp3|wav)$/i, '');
-
-        let finalUrl = dataUrl;
+        let finalUrl = reader.result;
         if (storage && state.currentUser) {
           try {
             const sRef = storageRef(storage, `ringtones/${state.currentUser.uid}/${ringId}_${file.name}`);
@@ -2779,15 +3613,7 @@
             finalUrl = await getDownloadURL(sRef);
           } catch (e) {}
         }
-
-        const newRingtone = {
-          id: ringId,
-          name: cleanName,
-          type: 'audio',
-          audioData: finalUrl
-        };
-
-        state.customRingtones = [...state.customRingtones, newRingtone];
+        state.customRingtones = [...state.customRingtones, { id: ringId, name: cleanName, type: 'audio', audioData: finalUrl }];
         state.activeRingtoneId = ringId;
         renderRingtones();
         persistRingtonePrefs();
@@ -2806,7 +3632,7 @@
           <button type="button" onclick="cycleSynthStep(${stepIdx})"
             class="py-2.5 px-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 flex flex-col items-center justify-center transition">
             <span class="text-[9px] text-slate-500 font-mono">#${stepIdx + 1}</span>
-            <span class="text-xs font-extrabold text-emerald-300 mt-0.5">${note.label}</span>
+            <span class="text-xs font-extrabold text-lime-300 mt-0.5">${note.label}</span>
           </button>
         `;
       }).join('');
@@ -2843,10 +3669,7 @@
       stopRingtonePreview();
       let idx = 0;
       ringtoneInterval = setInterval(() => {
-        if (idx >= notes.length) {
-          stopRingtonePreview();
-          return;
-        }
+        if (idx >= notes.length) { stopRingtonePreview(); return; }
         const f = notes[idx++];
         if (f > 0) {
           try {
@@ -2872,7 +3695,6 @@
       const name = (nameInput?.value || '').trim() || `Synth Melody ${state.customRingtones.length + 1}`;
       const notes = state.synthStepIndices.map(i => NOTE_CHOICES[i % NOTE_CHOICES.length].freq);
       const id = 'synth_' + Date.now();
-
       state.customRingtones = [...state.customRingtones, { id, name, type: 'synth', notes, wave }];
       state.activeRingtoneId = id;
       if (nameInput) nameInput.value = '';
@@ -2885,26 +3707,18 @@
       if (!state.currentUser) return;
       const uid = state.currentUser.uid;
       const serializableCustom = state.customRingtones.filter(r => !(r.type === 'audio' && String(r.audioData || '').length > 400000));
-      const cached = readLocalFallback(uid, 'profile', {});
-      writeLocalFallback(uid, 'profile', {
-        ...cached,
-        uid,
-        activeRingtoneId: state.activeRingtoneId,
-        customRingtones: serializableCustom
-      });
-
-      if (firestoreStatus.available) {
+      upsertLocalUser({ ...state.currentUser, activeRingtoneId: state.activeRingtoneId, customRingtones: serializableCustom });
+      if (firestoreStatus.available && uid !== ADMIN_UID) {
         try {
-          await safeUpdateDoc(doc(db, 'users', uid), {
-            activeRingtoneId: state.activeRingtoneId,
-            customRingtones: serializableCustom
-          });
+          await safeUpdateDoc(doc(db, 'users', uid), { activeRingtoneId: state.activeRingtoneId, customRingtones: serializableCustom });
         } catch (e) {}
       }
     }
 
     window.signOutUser = async function() {
       stopRingtonePreview();
+      if (state.unsubAdminUsers) { try { state.unsubAdminUsers(); } catch (e) {} state.unsubAdminUsers = null; }
+      if (state.unsubAdminPending) { try { state.unsubAdminPending(); } catch (e) {} state.unsubAdminPending = null; }
       userExplicitlySignedOut = true;
       forceSignInPageOnLoad = true;
       try { await signOut(auth); } catch (e) {}
@@ -2914,33 +3728,43 @@
     };
 
     window.openDeleteAccountModal = function() {
-      const m = document.getElementById('delete-account-modal');
-      if (m) {
-        m.classList.remove('hidden');
-        m.classList.add('flex');
+      if (state.currentUser?.role === 'admin' || state.currentUser?.uid === ADMIN_UID) {
+        showToast('The Admin account cannot be deleted', 'error');
+        return;
       }
+      const m = document.getElementById('delete-account-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
     };
 
     window.closeDeleteAccountModal = function() {
       const m = document.getElementById('delete-account-modal');
-      if (m) {
-        m.classList.add('hidden');
-        m.classList.remove('flex');
-      }
+      m.classList.add('hidden');
+      m.classList.remove('flex');
     };
 
     window.confirmDeleteAccount = async function() {
+      if (state.currentUser?.role === 'admin' || state.currentUser?.uid === ADMIN_UID) {
+        showToast('The Admin account cannot be deleted', 'error');
+        closeDeleteAccountModal();
+        return;
+      }
+
       const user = auth.currentUser;
       const uid = user?.uid || state.currentUser?.uid;
       const phoneNumber = state.currentUser?.phoneNumber;
       const btn = document.getElementById('confirm-delete-account-btn');
-
       if (btn) btn.disabled = true;
+
       stopRingtonePreview();
       userExplicitlySignedOut = true;
       forceSignInPageOnLoad = true;
 
       if (uid) {
+        // Remove from local registry
+        const reg = loadLocalUsersRegistry().filter(u => u.uid !== uid);
+        saveLocalUsersRegistry(reg);
+
         if (firestoreStatus.available) {
           try {
             const cSnap = await safeGetDocs(collection(db, 'users', uid, 'contacts'));
@@ -2950,23 +3774,15 @@
             const hSnap = await safeGetDocs(collection(db, 'users', uid, 'history'));
             await Promise.all(hSnap.docs.map(d => safeDeleteDoc(d.ref)));
           } catch (e) {}
-          if (phoneNumber) {
-            try { await safeDeleteDoc(doc(db, 'numbers', phoneNumber)); } catch (e) {}
-          }
+          if (phoneNumber) { try { await safeDeleteDoc(doc(db, 'numbers', phoneNumber)); } catch (e) {} }
           try { await safeDeleteDoc(doc(db, 'users', uid)); } catch (e) {}
         }
-        if (rtdb) {
-          try { await remove(ref(rtdb, `presence/${uid}`)); } catch (e) {}
-        }
+        if (rtdb) { try { await remove(ref(rtdb, `presence/${uid}`)); } catch (e) {} }
         clearLocalFallback(uid);
       }
 
       if (user) {
-        try {
-          await deleteUser(user);
-        } catch (err) {
-          try { await signOut(auth); } catch (e) {}
-        }
+        try { await deleteUser(user); } catch (err) { try { await signOut(auth); } catch (e) {} }
       }
 
       closeDeleteAccountModal();
