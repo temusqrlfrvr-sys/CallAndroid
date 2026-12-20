@@ -331,7 +331,7 @@
             <div id="signup-hub-fields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label for="signup-hub-username" class="block text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1.5 ml-1">
-                  Verification Hub Username
+                  Verification Hub Username *
                 </label>
                 <div class="relative">
                   <i data-lucide="link-2" class="w-4 h-4 text-emerald-600 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
@@ -341,7 +341,7 @@
               </div>
               <div>
                 <label for="signup-hub-number" class="block text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1.5 ml-1">
-                  Hub Verification Number
+                  Hub Verification Number *
                 </label>
                 <div class="relative">
                   <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
@@ -1887,6 +1887,10 @@
         if (signInBtn) signInBtn.className = 'py-2.5 px-4 rounded-xl text-sm font-bold transition-all text-emerald-800 hover:text-emerald-950';
         if (nameField) nameField.classList.remove('hidden');
         if (hubFields) hubFields.classList.remove('hidden');
+        const hubUserEl = document.getElementById('signup-hub-username');
+        const hubNumEl = document.getElementById('signup-hub-number');
+        if (hubUserEl) hubUserEl.required = true;
+        if (hubNumEl) hubNumEl.required = true;
         if (colorField) colorField.classList.remove('hidden');
         if (submitBtn) submitBtn.innerHTML = '<span>Create Account</span><i data-lucide="user-plus" class="w-4 h-4"></i>';
         if (heading) heading.textContent = 'Create your account';
@@ -1896,6 +1900,10 @@
         if (signUpBtn) signUpBtn.className = 'py-2.5 px-4 rounded-xl text-sm font-bold transition-all text-emerald-800 hover:text-emerald-950';
         if (nameField) nameField.classList.add('hidden');
         if (hubFields) hubFields.classList.add('hidden');
+        const hubUserEl = document.getElementById('signup-hub-username');
+        const hubNumEl = document.getElementById('signup-hub-number');
+        if (hubUserEl) hubUserEl.required = false;
+        if (hubNumEl) hubNumEl.required = false;
         if (colorField) colorField.classList.add('hidden');
         if (pendingBanner) pendingBanner.classList.add('hidden');
         if (submitBtn) submitBtn.innerHTML = '<span>Sign In</span><i data-lucide="arrow-right" class="w-4 h-4"></i>';
@@ -1935,28 +1943,43 @@
             showToast('Enter your full name to create an account', 'error');
             return;
           }
-          if ((hubUsername && !hubVerificationNumber) || (!hubUsername && hubVerificationNumber)) {
-            showToast('Enter both Verification Hub Username and Hub Verification Number', 'error');
+          if (!hubUsername || !hubVerificationNumber) {
+            showToast('A valid Hub account is required: enter both Hub Username and Hub Verification Number', 'error');
+            return;
+          }
+          if (!/^[a-z0-9_.-]{2,32}$/.test(hubUsername)) {
+            showToast('Verification Hub Username format is invalid', 'error');
+            return;
+          }
+          if (!/^\d{4,12}$/.test(hubVerificationNumber)) {
+            showToast('Hub Verification Number must be 4 to 12 digits', 'error');
+            return;
+          }
+          if (!window.cfHub || typeof window.cfHub.checkCredentials !== 'function') {
+            showToast('Verification Hub is unavailable; cannot verify Hub account', 'error');
             return;
           }
 
-          if (hubUsername && hubVerificationNumber && window.cfHub) {
-            showToast('Checking Hub verification credentials...', 'info');
-            const credReply = await window.cfHub.checkCredentials({
+          showToast('Verifying linked Hub account...', 'info');
+          const credReply = await window.cfHub.checkCredentials({
+            hubUsername,
+            hubVerificationNumber,
+            appUser: rawUsername
+          });
+          if (!credReply || credReply.credentials !== true) {
+            await window.cfHub.sendCreationStatus({
+              created: false,
               hubUsername,
-              hubVerificationNumber,
-              appUser: rawUsername
-            });
-            if (credReply && credReply.credentials === false) {
-              await window.cfHub.sendCreationStatus({
-                created: false,
-                hubUsername,
-                appUser: rawUsername,
-                extra: { reason: 'credentials_false' }
-              }).catch(() => {});
-              showToast('Hub verification credentials did not match', 'error');
-              return;
-            }
+              appUser: rawUsername,
+              extra: { reason: credReply?.timedOut ? 'hub_verification_timeout' : 'credentials_false' }
+            }).catch(() => {});
+            showToast(
+              credReply?.timedOut
+                ? 'Hub verification timed out — account creation requires a confirmed Hub account'
+                : 'Invalid Hub account or verification number',
+              'error'
+            );
+            return;
           }
 
           await runTursoFallbackCheck(false);
